@@ -1,6 +1,7 @@
 {
   "what": "Mean per-phase figures for complete résumé runs on Live, aggregated from resume_generation_run.phases. Aggregates only: no résumé text, no job, no account identifiers.",
   "code": "Live 7322289-era (recruiter-selects flow, CE_RESUME_FLOW=recruiter; stories evidence flow)",
+  "system_state": "Dated history, not today's cost: gpt-5-mini as the default model, with the recruiter and hiring-manager readers inside every run (the coverage and advice phases). Since 2026-11-01 (173274d) the readers run only on the person's press, and since 2026-12-11 the default model is Claude Sonnet 5.5. These figures are never set beside a later run as one series; see evidence/04-metric-ledger.md M-03 to M-07 and M-115.",
   "window_utc": [
     "2026-10-21T00:00:00Z",
     "2026-10-25T00:00:00Z"
@@ -93,5 +94,51 @@
   "notes": [
     "Phase cost is a difference of the account's call ledger across the phase, so concurrent work on the same account can add to it.",
     "The run-level total recorded on the same runs averages $0.187 because it spans the whole run, including concurrent account activity; see evidence/04-metric-ledger.md M-03 and M-04."
-  ]
+  ],
+  "phases_at_e900315": {
+    "what": "The phases a résumé run records at Live e900315 (2026-12-21), in order. No figures: no Live telemetry was queried for this release.",
+    "phases": [
+      {
+        "phase": "evidence_documents",
+        "does": "Canonical, hashed text per story"
+      },
+      {
+        "phase": "artifact_coverage",
+        "does": "Named tools and credentials"
+      },
+      {
+        "phase": "selection",
+        "does": "Each requirement's chosen story and alternates; retired stories skipped; related evidence for a requirement with no chosen story; the must-haves' pieces"
+      },
+      {
+        "phase": "bullets",
+        "does": "Selector picks among the rest by number; writer drafts each bullet as its finished line; selector orders the drafts, none cut; only bullets past 220 characters shortened"
+      },
+      {
+        "phase": "grounding",
+        "does": "Recorded as skipped on this flow"
+      },
+      {
+        "phase": "enrichment",
+        "does": "Competencies; the professional and role summaries from the positioning brief, stored as written; the person's carried bullets"
+      },
+      {
+        "phase": "review",
+        "does": "Jev's order, a page-estimate cut, then subheadings in every role of five or more bullets (Claude Haiku + Jev)"
+      },
+      {
+        "phase": "editor",
+        "does": "The one editor pass, through a code gate; Jev's repeats labels beside it"
+      },
+      {
+        "phase": "page",
+        "does": "The printed-page fit on the corrected words, measured on the exported PDF; the editor's page count measured after it"
+      },
+      {
+        "phase": "must_haves",
+        "does": "A receipt of each reader must-have with no bullet on the finished page; reports only"
+      }
+    ],
+    "on_press_only": "The recruiter and hiring-manager readers and What to do next, on a new review row, when the person presses for the assessment."
+  }
 }

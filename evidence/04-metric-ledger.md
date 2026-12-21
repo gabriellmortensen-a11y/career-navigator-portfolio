@@ -1,15 +1,15 @@
 # Evidence 04 — Metric ledger
 
-*Every number the portfolio publishes, with its definition, sample, period, source and kind. Read the rules first. Release 2026.10.1 (describes Live `00eac95`, 2026-10-31) adds M-60 … M-81.*
+*Every number the portfolio publishes, with its definition, sample, period, source and kind. Read the rules first. Release 2026.12.0 (describes Live `e900315`, 2026-12-21) adds M-83 … M-144 and dates the earlier metrics whose system state has since changed; release 2026.10.1 (Live `00eac95`, 2026-10-31) added M-60 … M-82.*
 
 ## Rules
 
-1. **Never combine numbers from different system states.** Each entry names its system (earlier build, current Live, Beta, local). Figures from different states are not a trend, even when they sit side by side.
+1. **Never combine numbers from different system states.** Each entry names its system (earlier build, current Live, Beta, local). Figures from different states are not a trend, even when they sit side by side. The default model is part of the state: gpt-5-mini until 2026-12-11, Claude Sonnet 5.5 since ([P-40](03-claim-index.md#p-40)).
 2. **Kinds are kept apart:** *telemetry* (the product's own records), *controlled experiment* (frozen inputs, pre-declared question), *measured run* (one run, reported in a commit), *replay* (real inputs re-run), *session record* (measured in a working session and recorded in project notes, not in a commit or document), *owner-reported* (my recollection, uncorroborated).
 3. **Counts are size, not quality** (commits, tests, lines).
-4. **Costs are measured charges** from the call ledger (`model_execution.cost_usd`: tokens × listed price), never reservations or estimates. No invoice is used.
-5. **Model personas are not people.** Where a metric uses the app's "recruiter" and "hiring manager" reviewer seats as the reference, it says so.
-6. **Live telemetry here is read-only aggregate data from one account (mine)**, queried on 2026-10-25 (release 2026.10.0) and on 2026-10-31 (release 2026.10.1); each entry's source says which. No record text was read. Usage by any other account is not reported; answers given to visitors of my living-résumé links are reported only as aggregates.
+4. **Costs are measured charges** from the call ledger (`model_execution.cost_usd`: tokens × listed price), never reservations or estimates. No invoice is used. Since 2026-12-13 an answer that was billed but could not be used is recorded with what it cost ([P-03](03-claim-index.md#p-03)). Apify-backed searches write an estimate into the same column ([D-56](05-discrepancies.md#d-56)); no metric here quotes one as a cost.
+5. **Model personas are not people.** Where a metric uses the app's "recruiter" and "hiring manager" reviewer seats as the reference, it says so. Those seats ran on gpt-5-mini until 2026-12-11 and on Claude Sonnet 5.5 since ([D-51](05-discrepancies.md#d-51)): a reading from either side of that date is a different system state.
+6. **No Live telemetry was queried for release 2026.12.0**, by the owner's standing rule that Live data is analyzed only when the owner says so ([DEC-78](../product/07-decision-log.md#dec-78)). The numbers this release adds are measured runs, controlled experiments and replays reported in commits, static counts of the repository at `e900315`, and session records. Where one of them describes Live, it was measured at the time of the work and written into a commit or a session record; none was queried again. **Earlier telemetry stays as dated history:** read-only aggregate data from one account (mine), queried on 2026-10-25 (release 2026.10.0) and on 2026-10-31 (release 2026.10.1); each entry's source says which, and its period bounds it. No record text was read. Usage by any other account is not reported; answers given to visitors of my living-résumé links are reported only as aggregates.
 
 ## Index
 
@@ -65,7 +65,7 @@
 | [M-48](#m-48) | Engineering size (historical) | Legacy release suite at the end of the earlier build | 9,453 passed / 27 failed, each failure classified |
 | [M-49](#m-49) | Engineering size | Test suite at extraction vs the earlier build | 117 contracts in 3.16 s vs 10,541 in the earlier build |
 | [M-50](#m-50) | Engineering size (historical) | Agent-instruction file size in the earlier build | 130 → 1,030 lines across 55 commits |
-| [M-51](#m-51) | Assessment cost | Cost of preparing and assessing a job (Chart My Course) | mean $0.0198, median $0.0148, mean 53.7 s per preparation run |
+| [M-51](#m-51) | Assessment cost | Cost of preparing and assessing a job (Chart My Course, now pressed as Assess my fit) | mean $0.0198, median $0.0148, mean 53.7 s per preparation run |
 | [M-52](#m-52) | Evidence model | Evidence count after story composition | 176 "evidence pieces" → 86 examples on one account |
 | [M-53](#m-53) | Evidence model | Splitting already-glued stories (experiment) | 20 strong requirements became light and 3 became stronger, over 63 jobs |
 | [M-54](#m-54) | Evidence model | Role agreement before the bullet constraint | 0 disagreements across 12,440 candidates, 46 selections and 34 bullets |
@@ -97,6 +97,68 @@
 | [M-80](#m-80) | Living résumé | Same-work outcome completion | About +1 s and +60% tokens, with borderline readings; not adopted |
 | [M-81](#m-81) | Growth | Growth suggestions on Beta | One call for 15 Growth items, $0.0027 (Haiku) |
 | [M-82](#m-82) | Living résumé | Portfolio documents a visitor asks about | "Case study 1": 18th of 55 by content, 2nd by name, Jev 0.90–0.92; 4 of 4 document requests answered from the document; $0.0011–0.0017 an answer |
+| [M-83](#m-83) | Evidence | Where British spellings in the evidence came from | 59 of 175 sources of the earlier build's second import held a British spelling; the first import had none, and nothing saved since had any. On Beta, 0 of 161 of the person's chat messages used one, while 2 of 33 drafted stories did (one saved) |
+| [M-84](#m-84) | Evidence | The US-spelling change on Live | 63 sources, 293 claims and 28 live stories written again; 0 British spellings left in 93 live stories; 0 model calls |
+| [M-85](#m-85) | Evidence | Pieces that name no project | 89 of 111 pieces read as naming no project (product names read 0.65–0.98); $0.0023 |
+| [M-86](#m-86) | Evidence | First use of assistant submissions | After the owner reauthorized with Allow reading and submitting, ChatGPT made 113 read calls; its first submission (2 statements) was approved and filed the same day; 16 approved by the next day |
+| [M-87](#m-87) | Import | Time to save an imported résumé | 12.3 s a piece one at a time (2026-12-10); 203 s for 34 pieces → 17.4 s after the import fixes (concept vectors read once per process, a faster shortlist, every piece written first and indexed together; 0.51 s a piece, the page's estimate since `63fe3d7`) |
+| [M-88](#m-88) | Import | A new person's wait from Save to first fit, before and after the import fixes | Save → first fit 245 s → 51 s; the save bar 205 s → 31 s (approval's own clock 17.4 s, indexing 14.2 s); first fit shown 2 s after arriving on the job (was 34 s, its bar showing one step for all 27 s) |
+| [M-89](#m-89) | Import | Time spent on the O*NET concept vectors | Before the fix each saved piece spent 3.1–4.3 s of about 6 s re-reading the 3,046 concept vectors; a concept shortlist took 1.2 s on the host and 0.46 s locally, and about 0.065 s locally after (same concepts, order and scores) |
+| [M-90](#m-90) | Import | Charges of new-user walks | The after-measurement (34-piece import plus its first fit): $0.104, 380 calls, none unanswered; the Beta walk of Navi's looking-for questions: rail opened 2 s after Save, four answers by 26 s, $0.102 and 283 calls for the whole walk; the full new-user trace (two walks and a video take: import, first fit, résumé): $0.581, 1,912 calls, all answered |
+| [M-91](#m-91) | Gap conversations | A gap answer written onto the piece its question asked about | 3 of 3 in each of 4 probes ($0.049); the Jev alternative failed its own rule twice (about $0.025) |
+| [M-92](#m-92) | Job analysis | Requirement ranking accuracy | 86.6% of the employer's Required items in one Claude Haiku reading's top places on 9 tuning postings, 80% on 6 held back (best ensemble 88.5% / 78.3%; two 3-reading averages differed by 8.4%) |
+| [M-93](#m-93) | Job analysis | Ranking end to end | 3 of 3 postings passed the owner's pre-set criteria (every non-years Required item on the page, headings in order, summary points cite Required, two pages), at about $0.085 a résumé including about $0.003 for the reading |
+| [M-94](#m-94) | Job analysis | The estimate's call against the readers' own calls | 32 of 43 résumés for each reader; none of 30 stricter rules matched more often |
+| [M-95](#m-95) | Job analysis | The import filter's edited question | 3 catch-all lines scored 0.04–0.17; 5 lines near 0.5 moved; nothing else crossed |
+| [M-96](#m-96) | Job analysis | Jobs read again when the priority rule changed | 11 of 193 opportunities |
+| [M-97](#m-97) | Résumé writing | Merged lines that held a direct-evidence story | Old instructions: 29 of 38 merges made, 20 dropping the direct story. With the rule: 5 of 38 made, none dropping it (22 left because nothing from the other story fit, 11 because a direct story would be dropped) |
+| [M-98](#m-98) | Résumé writing | Edited bullets linked to the right story | 23 of 29 by Jev's reading vs 15 of 29 for the link as it stood (9 gains, 1 loss); about $0.003 of Jev readings |
+| [M-99](#m-99) | Résumé writing | Retired stories given to the writer through the alternates fill | 8 of 24 stories for one job |
+| [M-100](#m-100) | Résumé writing | The editor on Claude Sonnet 5.5 | 9 of the first 24 Sonnet editor readings failed as unreadable JSON (0 of 54 on gpt-5-mini, a different system state); fixed by giving its two calls a schema. Listing what it considered first: false flags on 7 known-correct lines 8 of 21 → 0 of 21; certain errors caught 12 of 12 both ways; real errors caught 15 of 18 → 14 of 18; about 0.4 cents and 3 seconds more a reading |
+| [M-101](#m-101) | Résumé writing | Bullets written and wasted | Live: 198 résumés, 4,118 bullets written, 438 wasted (10.6%), no related bullets yet. Beta the same day: 203 résumés, 4,293 written, 469 wasted (10.9%): chosen 3,247 / 366 (11.3%), related 34 / 24 (70.6%), spare room 1,012 / 79 (7.8%) |
+| [M-102](#m-102) | Résumé writing | Coverage before and after the coverage rules | Before: step 1 left out 6 of one long role's 21 winning stories, and the keep step cut two requirements' only bullets. After `cc788d9`: 49 requirements answered vs 44, 24 bullets vs 21, against the Live run on the same job |
+| [M-103](#m-103) | Résumé writing | Ten-step subheadings on one written résumé | 7 headings, 4 pairs combined (a fifth refused at 28 words), 2 printed pages; Claude Haiku $0.0066, 327 Jev readings, 45 s |
+| [M-104](#m-104) | Résumé writing | Chosen stories cut while fill-ins printed | 15 chosen stories cut while 53 fill-ins printed, 12 of the 15 by the grouped fit |
+| [M-105](#m-105) | Résumé writing | The first-person check over stored lines | Found every real first-person line (10 bullets, 9 professional summaries, 2 role summaries) and none of 13 lines it would otherwise flag wrongly |
+| [M-106](#m-106) | Résumé writing | Summary voice changes | Briefs referring to the candidate: 2 of 3 → 0 of 15; role summaries in the first person: 5 of 18 → 0 of 15; grammar slips 0 → 0; sentence length 16.4 → 16.9 words |
+| [M-107](#m-107) | Résumé writing | Professional summaries opening in lowercase | 7 of the last 17 opened with a lowercase fragment; the editor's correction was refused for 3 |
+| [M-108](#m-108) | Résumé writing | Summary length with earlier work | An earlier-work phrase of 34 words took one summary to 76 words against 70, the only one of Beta's last 77 over; fixed by `0c126a5` |
+| [M-109](#m-109) | Résumé writing | Page count after moving the fit behind the editor | 3 of 3 résumés printed 2 pages (fit cut 5, 5 and 3); on Live's code one job printed 2 pages where the earlier order printed 3, with 1 real correction and 10 checks passing |
+| [M-110](#m-110) | Résumé writing | The parked writer candidate | The candidate (Claude Haiku 5.5, medium effort, requirements in view) improved five bullets in all three runs but regressed against Live in two of three; nothing shipped and Live kept its writer |
+| [M-111](#m-111) | Résumé review | Size and basis of the readers' needs and checklists | Before `6af8fc8`, 98 of 199 readers' needs read "not on your record" for requirements Job Fit reads as partly shown (44 reviews with a no). A reader's decision turned on 1–5 requirements per no-verdict, against up to 19 on the older "Fix before you submit" list (68 no-verdicts, 2 named none). Each reader's checklist held 3–9 must-haves (mostly 5; 6 for both readers together), with about 20 optional requirements, 19 of them on the résumé (136 reviews both readers decided) |
+| [M-112](#m-112) | Résumé review | Must-have lists that changed between readings | 51 of 52 back-to-back readings of one job named a different must-have list (for example the recruiter swapped 2 of 6, the hiring manager 3 of 6) |
+| [M-113](#m-113) | Résumé speed | Time and cost moved out of the build by readers on press | Readers and What's Next took 83–155 s of each 164–304 s run (6 runs), and about $0.031–0.033 and 50–110 s of each build (12 runs) |
+| [M-114](#m-114) | Résumé speed | Cost and time of related evidence | 372–558 more Jev calls (1–1.5 cents) a run; selection about 1 s → 15–21 s; run 152–170 s vs 119–131 s; on one job 12 related bullets were written and all cut by the page fit |
+| [M-115](#m-115) | Résumé cost | First Live résumé on Claude Sonnet 5.5 | 149 s and $0.331 in all ($0.298 Sonnet over 12 calls, $0.0066 Haiku subheadings, the rest Jev), 0 failed calls; the five parallel summary calls were $0.18 of it |
+| [M-116](#m-116) | Résumé cost | Live's last 30 days on gpt-5-mini | 61 résumés, $3.60 on gpt-5-mini, 3.7M input and 1.3M output tokens |
+| [M-117](#m-117) | Résumé cost | One résumé after the quality fixes | $0.290, two printed pages, all 10 written checks passing |
+| [M-118](#m-118) | Navi | Routing reading for the application-form line | Job-chat messages that ask nothing about a form read 0.67–0.70; 10 asks about a form's questions or answers read 0.79–0.96 |
+| [M-119](#m-119) | Navi | Cost of single Navi uses | A 5-turn test of Navi's view on the odds: $0.0233. Assessing a 10-requirement posting against 9 pieces (Jev plus one job-summary call): about $0.006. One Navi review turn: about $0.003–0.004 plus about 14 Jev calls. Search my record for this: about $0.0003 a press |
+| [M-120](#m-120) | Discovery | Quick read against the full read | The same strong-or-not answer on 94.5% of requirements (23 lost, 23 gained) with about a tenth of the Jev questions; reading every nominated story: 94.8%; six: 93%; three: 88% |
+| [M-121](#m-121) | Discovery | Fit labels from the quick read | The fit label unchanged on 14 of 16 roles (2 Strong → Partial, none the other way); weighted fit 2.9 points apart on average; 784 of 830 requirement answers the same |
+| [M-122](#m-122) | Discovery | Cost of the quick read | $0.0176 a role on average ($0.0107–$0.0247), 251 story questions a role vs 3,214 in full; a full assessment about $0.06–$0.14; run total $0.41 |
+| [M-123](#m-123) | Discovery | First real site search | 30 results (25 open, 5 closed); two full assessments at $0.059 (26 requirements) and $0.141 (68); the search took 223 s for three pages |
+| [M-124](#m-124) | Discovery | Discover use before the one-page redesign | Compare opened 0 times; suggestions from feedback used 0 times; apply kits started from Discover 0 (all 28 kits for Discover jobs started from the job page) |
+| [M-125](#m-125) | Discovery | Openings with no employer name | 135 |
+| [M-126](#m-126) | Tracking | Job Fit Performance coverage | 79 applications, 24 listed (20 rejected, 4 interviewing), 4 with a fit; an earlier check: 78 applications, 31 with a fit (all retrospective), 6 reached interviewing |
+| [M-127](#m-127) | Tracking | Cost of the example walkthrough | $0.0387 for the paid run; recording one piece about $0.0013 (nine $0.012) |
+| [M-128](#m-128) | Tracking | Time to open the row menu | About 450 ms on an assessed job |
+| [M-129](#m-129) | Interview prep | Time to write a reminder's prep | 12–14 s for a 24-hour email (budget 45 s) |
+| [M-130](#m-130) | Interview prep | Introductions before and after `7db5086` | Unsupported lines 16 → 3; ready 8 → 17 of 24; untold reasons said as a feeling or mission 11 of 12 → 0 of 17; unsourced figures, revoked words and overstated ownership 0 → 0; current role said 0 → 22 of 22; lines of four or more items 17 → 15; writer cost $0.00246 → $0.00239 a call |
+| [M-131](#m-131) | Interview prep | Calibration of the coach's and application chat's Jev readings | Concrete sentences 0.66–0.97 vs labels 0.07–0.44; interest-to-explore reasons 0.83–0.85 vs feeling or mission lines 0.11–0.50. Pieces holding a named work 0.74–0.99, other nearby pieces ≤ 0.65, no-work messages ≤ 0.20 (14 messages); "names" 0.45+ vs ≤ 0.15 (24); "missed" 0.82–0.96 vs real disputes ≤ 0.18 (14). Work told ≥ 0.59 vs feedback, approval or moving on ≤ 0.42 (52 messages, 78 sentences; 117 + 143 readings, $0.0042). The introduction lead's best piece ranked 19th of 60, beyond the 8 read, so the lead reads 24. "Another example": requests 0.69–0.98, other messages 0.03–0.33 (34 messages; paid check $0.0513, every request left the earlier work) |
+| [M-132](#m-132) | Interview prep | Paid replays of coach and application-chat fixes | Coach-tool replays about $0.045–$0.054 each, one replayed turn 86 s (over the coach's own 75 s mark); the application-chat record-card fix proven on 5 Beta replays, $0.115 |
+| [M-133](#m-133) | Model routing | The provider retirement on Live | Résumé runs failed on Live from 17:28 UTC (the first "deprecated" answer) to the schema fix's deploy at 17:56 UTC on 2026-12-11; the default was switched at 17:44, and the first Claude Sonnet 5.5 run failed at its first calls, at $0, on the schema |
+| [M-134](#m-134) | Model routing | Structured-output schemas accepted by Claude Sonnet 5.5 | 25 of 25 résumé and shared schemas accepted; 5 needed rewording |
+| [M-135](#m-135) | Operations | Runner throughput by work at once | 2 at once: about 1,110 model and Jev calls a minute; 3: 1,000–1,300; 16: 150–650, with the runner at 100% of one CPU (rolled back after 6 minutes). Each assessment took 128–588 s and about $0.08 (about 2,200 Jev readings), over 27 assessments |
+| [M-136](#m-136) | Operations | Runner stall | No work claimed for about 12 hours (2026-12-08 06:26 → 18:42 UTC) on Live and Beta while the service reported itself running; slots were lost one per failed claim |
+| [M-137](#m-137) | Operations | Backup clean-up | 636 old backups removed (47 GB); disk use 88% → 30%; every kept dump passed `pg_restore --list`. 22 Live pre-deploy backups are named in the session records for 2026-12-14 → 12-18 |
+| [M-138](#m-138) | Governance | Registry, seeds and exemptions | 72 capabilities (rules 23, language model 21, Jev 20, embeddings 4, outside service 4) in 10 flows (67 in 9 at `00eac95`); 54 governed document seeds (49); 37 declared ungoverned stages (33); the model-assignment seed names 26 tasks (17 on Claude Haiku 5.5, 9 recommendation only); 39 background-work kinds (32) |
+| [M-139](#m-139) | Governance | Jev credits used up | Every Jev call was refused for about 11 hours until the owner added credits; a Beta run completed with 604 refused readings |
+| [M-140](#m-140) | Repository | Commits since the last release and since extraction | `00eac95..e900315`: 208 non-merge commits, all 208 with a Claude co-author trailer (149 Claude Opus 5.5, 59 Claude Fable 5.2), 1 merge; about 94 messages cite a decision or request of the owner (84 say "product owner"); busiest days 2026-12-14 (50), 11-13 (15), 12-09 (15); `git diff --shortstat`: 316 files, +45,064 / −2,904 lines. Since extraction (`0a83529`, 2026-10-03 → `e900315`): 1,064 non-merge commits, 1,017 with a Claude trailer, 130 merges |
+| [M-141](#m-141) | Repository | Commits per ISO week since the last release | W44 17 · W45 10 · W46 38 · W47 13 · W48 0 · W49 0 · W50 55 · W51 72 · W52 3 |
+| [M-142](#m-142) | Tests | Test functions | 4,244 test functions in 272 files at `e900315` (4,235 at `3bb67d8`; 3,548 in 230 at `00eac95`) |
+| [M-143](#m-143) | Tests | Last recorded full-suite runs on Live code | 4,704 passed and 5 failed on `af84408` (2026-12-18, the parent of `3bb67d8`, Live before `e900315`); earlier 4,476 and 4,545 (12-14), 4,604 and 4,672 (12-15), each with the same 5 failures; 4,260 passed and 3 failed on `ec27aee` (12-08). Before the `e900315` deploy: only the 5 known failures, pass count not recorded |
+| [M-144](#m-144) | Tests | Test functions in sharing, the connector and onboarding | `tests/sharing` 62 → 65; `tests/mcp_beta` 16 → 80 (64 for the submission flow); `test_resume_import.py` 21 → 33; `tests/web/test_first_five.py` 43 → 46; new: `test_looking_for.py` 12, `test_concept_vectors.py` 4, `test_posting_read_early.py` 4, `test_consent_choice.py` 6 |
 
 ## Entries
 
@@ -139,7 +201,7 @@
 | Period | 2026-10-21 00:00 → 2026-10-25 00:00 UTC |
 | Source | Live `model_execution` + `resume_generation_run`, read-only aggregate query 2026-10-25 |
 | Kind | Telemetry |
-| System state | Live `7322289`-era code (recruiter-selects flow) |
+| System state | Live `7322289`-era code (recruiter-selects flow); gpt-5-mini default (before 2026-12-11), readers in every build (before `173274d`). Dated history, not today's cost; the Claude Sonnet 5.5 runs ([M-115](#m-115), [M-117](#m-117)) are a different state, never one series with this |
 | Limits | Excludes Jev reading shared with assessment (stories_establishes $1.02 for the account in the window), embeddings and posting preparation; coverage-review cost includes re-reviews after person edits. Single user. |
 
 <a id="m-04"></a>
@@ -153,7 +215,7 @@
 | Period | 2026-10-21 → 10-24 |
 | Source | Live `resume_generation_run`, read-only |
 | Kind | Telemetry |
-| System state | Live |
+| System state | Live; gpt-5-mini default (before 2026-12-11), readers in every build (before `173274d`). Dated history, not today's cost; the Claude Sonnet 5.5 runs ([M-115](#m-115), [M-117](#m-117)) are a different state, never one series with this |
 | Limits | Upper bound: concurrent work on the same account (other builds, chat, discovery) is included (D-21). Do not quote as the cost of a résumé. |
 
 <a id="m-05"></a>
@@ -167,7 +229,7 @@
 | Period | 2026-10-21 → 10-24 |
 | Source | Live `resume_generation_run.phases` |
 | Kind | Telemetry |
-| System state | Live |
+| System state | Live; gpt-5-mini default (before 2026-12-11), readers in every build (before `173274d`). Dated history, not today's cost; the Claude Sonnet 5.5 runs ([M-115](#m-115), [M-117](#m-117)) are a different state, never one series with this |
 | Limits | Includes queueing inside phases; per-call seconds are not recorded for writer/selector/reviewer calls (D-21). |
 
 <a id="m-06"></a>
@@ -181,7 +243,7 @@
 | Period | 2026-10-06 → 10-13 |
 | Source | Live `resume_generation_run` |
 | Kind | Telemetry |
-| System state | Earlier flows of the current app |
+| System state | Earlier flows of the current app; gpt-5-mini default (before 2026-12-11). Dated history |
 | Limits | Different system state from M-03/M-04 — not comparable as a trend. |
 
 <a id="m-07"></a>
@@ -195,7 +257,7 @@
 | Period | 2026-10-21 → 10-24 |
 | Source | Live `resume_generation_run.phases` (bullets phase) |
 | Kind | Telemetry |
-| System state | Live |
+| System state | Live; gpt-5-mini default (before 2026-12-11), readers in every build (before `173274d`). Dated history, not today's cost; the Claude Sonnet 5.5 runs ([M-115](#m-115), [M-117](#m-117)) are a different state, never one series with this |
 | Limits | One person's career; number of roles varies. |
 
 <a id="m-08"></a>
@@ -210,7 +272,7 @@
 | Source | Live `job_status_event`, read-only |
 | Kind | Telemetry |
 | System state | Live |
-| Limits | Status time is when the person marked it, not when the employer received it. Throughput only — says nothing about interviews or offers. Status history before 2026-10-08 is undated. |
+| Limits | Status time is when the person marked it, not when the employer received it. Throughput only — says nothing about interviews or offers. Status history before 2026-10-08 is undated. Dated history (period above). |
 
 <a id="m-09"></a>
 ### M-09 — 21 applications in about 40 minutes
@@ -224,7 +286,7 @@
 | Source | Owner report |
 | Kind | Owner-reported |
 | System state | Live |
-| Limits | Status telemetry shows at most 13 in any 40-minute window and 16 in one evening (M-08). Applications may have been submitted before being recorded; the claim is kept only as owner-reported. |
+| Limits | Status telemetry shows at most 13 in any 40-minute window and 16 in one evening (M-08). Applications may have been submitted before being recorded; the claim is kept only as owner-reported. Dated history (period above). |
 
 <a id="m-10"></a>
 ### M-10 — Discover funnel on Live
@@ -238,7 +300,7 @@
 | Source | Live `discovery_run`, `discovery_opening`, read-only |
 | Kind | Telemetry |
 | System state | Live |
-| Limits | Close saturates at the 60 cap. Recommendation is not a hiring outcome. |
+| Limits | Close saturates at the 60 cap. Recommendation is not a hiring outcome. Dated history (period above); the default model behind these calls changed on 2026-12-11 ([P-40](03-claim-index.md#p-40)). |
 
 <a id="m-11"></a>
 ### M-11 — Reach before and after widening sources
@@ -252,7 +314,7 @@
 | Source | Commit `e801ffa` (before); Live `discovery_run` 6 and 7 (both verified in telemetry) |
 | Kind | Telemetry, uncontrolled before/after |
 | System state | Live |
-| Limits | Not a controlled comparison: the same change raised the read cap from 8 to 30 per run, "close" is capped at 60, and "found" fell; different queries and days. Shows the funnel's shape, not the effect of new sources. |
+| Limits | Not a controlled comparison: the same change raised the read cap from 8 to 30 per run, "close" is capped at 60, and "found" fell; different queries and days. Shows the funnel's shape, not the effect of new sources. Dated history (period above); the default model behind these calls changed on 2026-12-11 ([P-40](03-claim-index.md#p-40)). |
 
 <a id="m-12"></a>
 ### M-12 — Hosted career-site index pilot
@@ -266,7 +328,7 @@
 | Source | Session record; "10 recommended in 40" and the responsibility-led result are also recorded in `app/discovery/indexed.py` comments |
 | Kind | Session record (partly corroborated in code) |
 | System state | Beta |
-| Limits | Small pilot; one person's targets; supported the admin-only, title-led design. |
+| Limits | Small pilot; one person's targets; supported the admin-only, title-led design. Dated history (period above); the default model behind these calls changed on 2026-12-11 ([P-40](03-claim-index.md#p-40)). |
 
 <a id="m-13"></a>
 ### M-13 — Would-a-reader-pass call vs reviewer verdict
@@ -279,7 +341,7 @@
 | Period | 2026-10-23 |
 | Source | Commit `766061f`; `app/pipeline/assessment.py` constants |
 | Kind | Offline replay on Live data |
-| System state | Live data |
+| System state | Live data; calibrated against reviewer readings that ran on gpt-5-mini. Since 2026-12-11 the readers run on Claude Sonnet 5.5, so readings before and after differ by model ([D-51](05-discrepancies.md#d-51)). Figures unchanged |
 | Limits | The "reviewers" are the app's model personas, not people; not joined to hiring outcomes; one account. |
 
 <a id="m-14"></a>
@@ -293,7 +355,7 @@
 | Period | 2026-10-23/24 |
 | Source | `app/pipeline/assessment.py` (`NOTICED`); commit `6026681` |
 | Kind | Offline replay on Live data |
-| System state | Live data |
+| System state | Live data; calibrated against reviewer readings that ran on gpt-5-mini. Since 2026-12-11 the readers run on Claude Sonnet 5.5, so readings before and after differ by model ([D-51](05-discrepancies.md#d-51)). Figures unchanged |
 | Limits | Same as M-13. |
 
 <a id="m-15"></a>
@@ -307,7 +369,7 @@
 | Period | 2026-10-22/23 |
 | Source | Commit `766061f` |
 | Kind | Offline replay |
-| System state | Live data |
+| System state | Live data; calibrated against reviewer readings that ran on gpt-5-mini. Since 2026-12-11 the readers run on Claude Sonnet 5.5, so readings before and after differ by model ([D-51](05-discrepancies.md#d-51)). Figures unchanged |
 | Limits | Same as M-13; this is why "light" is never a deal-breaker. |
 
 <a id="m-16"></a>
@@ -365,7 +427,7 @@
 | Period | 2026-10-19 |
 | Source | `app/documents/seeds/model_assignments_v1.md` (`why` lines) |
 | Kind | Replay experiment |
-| System state | Copy of Live |
+| System state | Copy of Live; trials against gpt-5-mini as Live's default. Their conclusion, gpt-5-mini kept for résumé work, ended on 2026-12-11 ([P-40](03-claim-index.md#p-40)). Figures unchanged |
 | Limits | Very small samples; recorded as the evidence behind each assignment. |
 
 <a id="m-20"></a>
@@ -379,7 +441,7 @@
 | Period | 2026-10-19 |
 | Source | `app/documents/seeds/model_assignments_v1.md`; trial branch `anthropic-trial` |
 | Kind | Experiment (single runs) |
-| System state | Copy of Live (dropped after) |
+| System state | Copy of Live (dropped after); trials against gpt-5-mini as Live's default. Their conclusion, gpt-5-mini kept for résumé work, ended on 2026-12-11 ([P-40](03-claim-index.md#p-40)). Figures unchanged |
 | Limits | Single runs are noisy; the trial database was dropped, so only the recorded conclusions remain. |
 
 <a id="m-21"></a>
@@ -520,7 +582,7 @@
 | Source | `tests/`; session record |
 | Kind | Count + session record |
 | System state | Local suite |
-| Limits | Functions ≠ collected cases. Most of the 141 skips audit historical data lost on 2026-10-05; the rest need private files or tools not present in the checkout. |
+| Limits | Functions ≠ collected cases. Most of the 141 skips audit historical data lost on 2026-10-05; the rest need private files or tools not present in the checkout. Dated (to 2026-10-25); today's figures are [M-142](#m-142) and [M-143](#m-143). |
 
 <a id="m-31"></a>
 ### M-31 — Commits and co-authorship
@@ -534,7 +596,7 @@
 | Source | Git |
 | Kind | Count |
 | System state | Repository |
-| Limits | Size, not quality; trailers record co-authorship, not the split of work. |
+| Limits | Size, not quality; trailers record co-authorship, not the split of work. Dated (to 2026-10-24); today's figures are [M-140](#m-140). 39 of the 683 commits are not in Live's history: Live was rebuilt by cherry-pick from 2026-10-28. |
 
 <a id="m-32"></a>
 ### M-32 — Reservations vs charges
@@ -803,7 +865,7 @@
 | Limits | Size, not quality; the current project rules file is short by design. |
 
 <a id="m-51"></a>
-### M-51 — Cost of preparing and assessing a job (Chart My Course)
+### M-51 — Cost of preparing and assessing a job (Chart My Course, now pressed as Assess my fit)
 
 | Field | |
 |---|---|
@@ -813,7 +875,7 @@
 | Period | 2026-10-21 → 10-24 |
 | Source | Live `job_preparation_run`, read-only |
 | Kind | Telemetry |
-| System state | Live |
+| System state | Live; gpt-5-mini default (before 2026-12-11) for its model steps. Dated history |
 | Limits | Upper-bound definition as M-04; Jev reading dominates. Jobs were prepared about 3.1 times each in the window (89 runs on 29 jobs). Not additive with M-03: M-03 excludes the Jev story reading that assessment pays for. |
 
 <a id="m-52"></a>
@@ -939,7 +1001,7 @@
 | Period | 2026-10-30 00:58:52 UTC (Live deploy of `77acb9c`, from the host's deploy history) → 2026-10-31 |
 | Source | Read-only query on the production host, 2026-10-31 |
 | Kind | Telemetry |
-| System state | Live `77acb9c` … `00eac95`: bullets written as their finished line, summaries from a positioning brief at low reasoning, started beside the bullets ([A-11](03-claim-index.md#a-11), [A-82](03-claim-index.md#a-82), [A-88](03-claim-index.md#a-88)) |
+| System state | Live `77acb9c` … `00eac95`: bullets written as their finished line, summaries from a positioning brief at low reasoning, started beside the bullets ([A-11](03-claim-index.md#a-11), [A-82](03-claim-index.md#a-82), [A-88](03-claim-index.md#a-88)); gpt-5-mini default (before 2026-12-11). Dated history: "on Live" means Live in this period |
 | Limits | A different system state from M-04/M-05 (mean $0.187 / median $0.198; median 207 s): side by side, not a trend (rule 1). The run cost is an upper bound for the same reason as M-04 ([D-21](05-discrepancies.md#d-21)). I asked for half the time and the cost; M-05 and M-60 are different system states, and neither shows the run time halved. Per-call seconds are not recorded for these stages ([P-17](03-claim-index.md#p-17)). |
 
 <a id="m-61"></a>
@@ -953,8 +1015,8 @@
 | Period | 2026-10-29 |
 | Source | Commit `85de28a`; `app/resume/main_summary.py` (`EFFORT` comment) |
 | Kind | Measured run |
-| System state | Beta (data refreshed from Live) |
-| Limits | n = 3, one posting. Summary time only, not a whole-résumé time; Live runs since are in [M-60](#m-60). |
+| System state | Beta (data refreshed from Live); gpt-5-mini default (before 2026-12-11) |
+| Limits | n = 3, one posting. Summary time only, not a whole-résumé time; Live runs of the days after are in [M-60](#m-60). |
 
 <a id="m-62"></a>
 ### M-62 — Characters that fit two printed lines
@@ -1037,7 +1099,7 @@
 | Period | Since 2026-10-25 (the stage reached Live with `a41a455`, deployed 2026-10-27 19:47 UTC) → 2026-10-31 |
 | Source | Read-only query on the production host, 2026-10-31 |
 | Kind | Telemetry |
-| System state | Live |
+| System state | Live (dated history, period above). The model mix changed on 2026-12-11: calls that fell to gpt-5-mini then fall to Claude Sonnet 5.5 now ([P-40](03-claim-index.md#p-40)) |
 | Limits | Single user. The two gpt-5-mini calls are the seed-assignment gap ([D-27](05-discrepancies.md#d-27)). |
 
 <a id="m-68"></a>
@@ -1051,7 +1113,7 @@
 | Period | 2026-10-25 → 2026-10-31 |
 | Source | Read-only query on the production host, 2026-10-31 |
 | Kind | Telemetry |
-| System state | Live |
+| System state | Live (dated history, period above). The model mix changed on 2026-12-11: calls that fell to gpt-5-mini then fall to Claude Sonnet 5.5 now ([P-40](03-claim-index.md#p-40)) |
 | Limits | Single user. Shows the model each stage actually ran on, which the seed alone does not settle ([D-27](05-discrepancies.md#d-27)). The Growth stages' model on Live is unverified until they are called. |
 
 <a id="m-69"></a>
@@ -1093,7 +1155,7 @@
 | Period | 2026-10-27 (first Live call) → 2026-10-31 |
 | Source | Read-only query on the production host, 2026-10-31 |
 | Kind | Telemetry |
-| System state | Live |
+| System state | Live (dated history, period above). The model mix changed on 2026-12-11: calls that fell to gpt-5-mini then fall to Claude Sonnet 5.5 now ([P-40](03-claim-index.md#p-40)) |
 | Limits | Single user. Excludes the Jev readings and embeddings an answer also uses. |
 
 <a id="m-72"></a>
@@ -1108,7 +1170,7 @@
 | Source | `experiments/application_chat_log.md` (commits `22451ca`, `36d9211`) |
 | Kind | Controlled experiment |
 | System state | Beta copy of one Live account; the nine evaluation runs on gpt-5-mini (the assignment was not in force), the second story on Claude Haiku |
-| Limits | One account's record; a code rubric, not people. The log's own words: "Not yet at the baselines' prose quality". |
+| Limits | One account's record; a code rubric, not people. The log's own words: "Not yet at the baselines' prose quality". Dated history (period above); the default model behind these calls changed on 2026-12-11 ([P-40](03-claim-index.md#p-40)). |
 
 <a id="m-73"></a>
 ### M-73 — Meaning questions calibration
@@ -1122,7 +1184,7 @@
 | Source | Commit `0018434`; `tests/journey/test_heard.py` (`BETA` fixed data) |
 | Kind | Controlled experiment (calibration) |
 | System state | Beta |
-| Limits | One account's phrasing. The `heard.py` docstring gives older readings for the same two messages ([D-32](05-discrepancies.md#d-32)). |
+| Limits | One account's phrasing. The `heard.py` docstring gives older readings for the same two messages ([D-32](05-discrepancies.md#d-32)). Dated history (period above); the default model behind these calls changed on 2026-12-11 ([P-40](03-claim-index.md#p-40)). |
 
 <a id="m-74"></a>
 ### M-74 — Pasted application questions
@@ -1136,7 +1198,7 @@
 | Source | Commit `8d92b75`; `tests/journey/test_heard.py` (`LIVE_QUESTIONS`) |
 | Kind | Telemetry recorded in a commit |
 | System state | Live (readings), Beta (one calibration) |
-| Limits | One account; the margin above the line is thin ([A-76](03-claim-index.md#a-76)). |
+| Limits | One account; the margin above the line is thin ([A-76](03-claim-index.md#a-76)). Dated history (period above); the default model behind these calls changed on 2026-12-11 ([P-40](03-claim-index.md#p-40)). |
 
 <a id="m-75"></a>
 ### M-75 — Read-layer calibration
@@ -1150,7 +1212,7 @@
 | Source | `app/reads/route.py` and `app/reads/analysis.py` comments; commits `eb73d50`, `73416a8`, `c555871` |
 | Kind | Controlled experiment (calibration) |
 | System state | Beta (one account) |
-| Limits | Calibrated once; Jev is stubbed in every test ([A-104](03-claim-index.md#a-104)). |
+| Limits | Calibrated once; Jev is stubbed in every test ([A-104](03-claim-index.md#a-104)). Dated history (period above); the default model behind these calls changed on 2026-12-11 ([P-40](03-claim-index.md#p-40)). |
 
 <a id="m-76"></a>
 ### M-76 — Counting gaps for 71 résumés
@@ -1164,7 +1226,7 @@
 | Source | Commit `05abced`; `app/journey/standing.py` docstring |
 | Kind | Measured run |
 | System state | Beta |
-| Limits | One account's résumés. Pages can still pay at render on a cache miss ([D-35](05-discrepancies.md#d-35)). |
+| Limits | One account's résumés. Pages can still pay at render on a cache miss ([D-35](05-discrepancies.md#d-35)). Dated history (period above); the default model behind these calls changed on 2026-12-11 ([P-40](03-claim-index.md#p-40)). |
 
 <a id="m-77"></a>
 ### M-77 — An introduction drafted from 35 pieces
@@ -1178,7 +1240,7 @@
 | Source | Commit `291517d` |
 | Kind | Measured run (a Live observation recorded in a commit) |
 | System state | Live, before claims-only answers |
-| Limits | One case; it motivated [A-63](03-claim-index.md#a-63). |
+| Limits | One case; it motivated [A-63](03-claim-index.md#a-63). Dated history (period above); the default model behind these calls changed on 2026-12-11 ([P-40](03-claim-index.md#p-40)). |
 
 <a id="m-78"></a>
 ### M-78 — Page said 4 gaps, chat said 2
@@ -1206,7 +1268,7 @@
 | Source | Session record (run); `tests/` (count) |
 | Kind | Session record + count |
 | System state | Local suite on the exact Live code |
-| Limits | Counts are size, not quality (rule 3). Functions ≠ collected cases. Many tests stand in for the model and Jev; some test summary code no Live path calls ([D-26](05-discrepancies.md#d-26)). Skip reasons not re-audited since [M-30](#m-30). |
+| Limits | Counts are size, not quality (rule 3). Functions ≠ collected cases. Many tests stand in for the model and Jev; some test summary code no Live path calls ([D-26](05-discrepancies.md#d-26)). Skip reasons not re-audited since [M-30](#m-30). 3,548 is right; the "3,542" that [P-15](03-claim-index.md#p-15) and [D-04](05-discrepancies.md#d-04) gave was the error, corrected in this release ([D-60](05-discrepancies.md#d-60)). The current figures are [M-142](#m-142) and [M-143](#m-143). |
 
 <a id="m-80"></a>
 ### M-80 — Same-work outcome completion
@@ -1250,3 +1312,870 @@
 | System state | Beta, with the owner's portfolio |
 | Limits | One portfolio and one conversation. The thresholds are set on these readings, not tested on another portfolio. |
 
+<a id="m-83"></a>
+### M-83 — Where British spellings in the evidence came from
+
+| Field | |
+|---|---|
+| Value | 59 of 175 sources of the earlier build's second import held a British spelling; the first import had none, and nothing saved since had any. On Beta, 0 of 161 of the person's chat messages used one, while 2 of 33 drafted stories did (one saved) |
+| Definition / denominator | Sources (and chat messages, drafted stories) holding at least one British spelling from the editor's list |
+| Sample | One account's corpus copy; Beta's chat history |
+| Period | 2026-10-31 |
+| Source | commits `f909ddb`, `b4fda8d`; `app/evidence/respell.py` (docstring) |
+| Kind | Measured run |
+| System state | A copy of Live's corpus; Beta (chat) |
+| Limits | One account |
+
+<a id="m-84"></a>
+### M-84 — The US-spelling change on Live
+
+| Field | |
+|---|---|
+| Value | 63 sources, 293 claims and 28 live stories written again; 0 British spellings left in 93 live stories; 0 model calls |
+| Definition / denominator | What the RESPELL change wrote when applied |
+| Sample | One account |
+| Period | 2026-11-02 |
+| Source | session record `british-spelling-respell` |
+| Kind | Session record |
+| System state | Live |
+| Limits | Agent's report at the time; not re-queried |
+
+<a id="m-85"></a>
+### M-85 — Pieces that name no project
+
+| Field | |
+|---|---|
+| Value | 89 of 111 pieces read as naming no project (product names read 0.65–0.98); $0.0023 |
+| Definition / denominator | Jev's reading of whether a piece names its project, product, system or initiative (cut 0.5) |
+| Sample | One account's record |
+| Period | 2026-12-16 |
+| Source | session record `piece-project-context` |
+| Kind | Session record |
+| System state | Beta |
+| Limits | One account; the calibration of the 0.5 cut |
+
+<a id="m-86"></a>
+### M-86 — First use of assistant submissions
+
+| Field | |
+|---|---|
+| Value | After the owner reauthorized with Allow reading and submitting, ChatGPT made 113 read calls; its first submission (2 statements) was approved and filed the same day; 16 approved by the next day |
+| Definition / denominator | Statements approved from a connected assistant |
+| Sample | One account |
+| Period | 2026-11-17 → 11-18 |
+| Source | session record `agent-evidence-approval` |
+| Kind | Session record |
+| System state | Live |
+| Limits | One person's use; read-only checks at the time, not re-queried |
+
+<a id="m-87"></a>
+### M-87 — Time to save an imported résumé
+
+| Field | |
+|---|---|
+| Value | 12.3 s a piece one at a time (2026-12-10); 203 s for 34 pieces → 17.4 s after the import fixes (concept vectors read once per process, a faster shortlist, every piece written first and indexed together; 0.51 s a piece, the page's estimate since `63fe3d7`) |
+| Definition / denominator | Seconds from Approve to every piece saved and indexed |
+| Sample | One 34-piece import |
+| Period | 2026-12-10 → 2026-12-14 |
+| Source | commits `ebeecfb`, `d991849`, `275f256`, `63fe3d7`, `842404f`; session record `import-speed-trace` |
+| Kind | Measured run |
+| System state | Throwaway copies of Live (the new-user walk and the import trace) |
+| Limits | One import |
+
+<a id="m-88"></a>
+### M-88 — A new person's wait from Save to first fit, before and after the import fixes
+
+| Field | |
+|---|---|
+| Value | Save → first fit 245 s → 51 s; the save bar 205 s → 31 s (approval's own clock 17.4 s, indexing 14.2 s); first fit shown 2 s after arriving on the job (was 34 s, its bar showing one step for all 27 s) |
+| Definition / denominator | Timed walks of the same 34-piece invented résumé |
+| Sample | One run per arm |
+| Period | 2026-12-14 |
+| Source | session record `import-speed-trace` |
+| Kind | Session record |
+| System state | Before: a copy of Live's code at `319ea21`; after: a throwaway copy of Live with the fixes (later Live `e057e28`); Claude Sonnet 5.5 default |
+| Limits | One run per arm; invented person; not Live telemetry; about 10 s of the save operation outside the approval's clock, about 5 s of it a fresh runner starting; the rest unexplained |
+
+<a id="m-89"></a>
+### M-89 — Time spent on the O*NET concept vectors
+
+| Field | |
+|---|---|
+| Value | Before the fix each saved piece spent 3.1–4.3 s of about 6 s re-reading the 3,046 concept vectors; a concept shortlist took 1.2 s on the host and 0.46 s locally, and about 0.065 s locally after (same concepts, order and scores) |
+| Definition / denominator | Per-piece and per-shortlist time |
+| Sample | 34 pieces; one measure each |
+| Period | 2026-12-14 |
+| Source | commits `ebeecfb`, `d991849` |
+| Kind | Measured run |
+| System state | Before: production host and local; after: local only |
+| Limits | No host figure after the fix |
+
+<a id="m-90"></a>
+### M-90 — Charges of new-user walks
+
+| Field | |
+|---|---|
+| Value | The after-measurement (34-piece import plus its first fit): $0.104, 380 calls, none unanswered; the Beta walk of Navi's looking-for questions: rail opened 2 s after Save, four answers by 26 s, $0.102 and 283 calls for the whole walk; the full new-user trace (two walks and a video take: import, first fit, résumé): $0.581, 1,912 calls, all answered |
+| Definition / denominator | Measured charges |
+| Sample | One run each |
+| Period | 2026-12-14 |
+| Source | session records `import-speed-trace`, `navi-looking-for`, `overnight-2026-12-14` |
+| Kind | Session record |
+| System state | Throwaway copies of Live; Beta |
+| Limits | Invented person; whole walks, not per-import prices; the questions themselves call nothing |
+
+<a id="m-91"></a>
+### M-91 — A gap answer written onto the piece its question asked about
+
+| Field | |
+|---|---|
+| Value | 3 of 3 in each of 4 probes ($0.049); the Jev alternative failed its own rule twice (about $0.025) |
+| Definition / denominator | Replays of a real gap answer and three variants |
+| Sample | 4 probes × 3 repetitions |
+| Period | 2026-12-14 |
+| Source | session record `gap-answer-not-enriched` |
+| Kind | Session record |
+| System state | Copy of Live |
+| Limits | Small sample |
+
+<a id="m-92"></a>
+### M-92 — Requirement ranking accuracy
+
+| Field | |
+|---|---|
+| Value | 86.6% of the employer's Required items in one Claude Haiku reading's top places on 9 tuning postings, 80% on 6 held back (best ensemble 88.5% / 78.3%; two 3-reading averages differed by 8.4%) |
+| Definition / denominator | Share of Required items ranked in the top X with the posting's own split hidden |
+| Sample | 15 real postings |
+| Period | 2026-11-11 |
+| Source | commit `ab49a99`; session record `requirement-ranking-accuracy` |
+| Kind | Controlled experiment |
+| System state | Real postings outside the app |
+| Limits | Order inside a group not measured; applies to postings without their own split (the estimate). The commit gives 80% on the held-back postings for one reading; the session record gives 80% for six Haiku readings averaged |
+
+<a id="m-93"></a>
+### M-93 — Ranking end to end
+
+| Field | |
+|---|---|
+| Value | 3 of 3 postings passed the owner's pre-set criteria (every non-years Required item on the page, headings in order, summary points cite Required, two pages), at about $0.085 a résumé including about $0.003 for the reading |
+| Definition / denominator | Pass or fail against criteria set before the run |
+| Sample | 3 postings |
+| Period | 2026-11-11 |
+| Source | session records `requirement-ranking-accuracy`, `job-about-summary` |
+| Kind | Session record |
+| System state | Beta (gpt-5-mini default) |
+| Limits | Three postings; criteria checked by the agent that ran them |
+
+<a id="m-94"></a>
+### M-94 — The estimate's call against the readers' own calls
+
+| Field | |
+|---|---|
+| Value | 32 of 43 résumés for each reader; none of 30 stricter rules matched more often |
+| Definition / denominator | Résumés on which the estimate's call matched the reader's call |
+| Sample | 43 résumés both readers read |
+| Period | 2026-12-14 |
+| Source | `app/pipeline/assessment.py` (`seats` docstring); session record `resume-review-navi` |
+| Kind | Measured run |
+| System state | Beta |
+| Limits | Model personas, not people; one account |
+
+<a id="m-95"></a>
+### M-95 — The import filter's edited question
+
+| Field | |
+|---|---|
+| Value | 3 catch-all lines scored 0.04–0.17; 5 lines near 0.5 moved; nothing else crossed |
+| Definition / denominator | Jev scores, old vs edited question |
+| Sample | 400 saved lines |
+| Period | 2026-12-16 |
+| Source | commit `ed2fe52` |
+| Kind | Measured run |
+| System state | Beta |
+| Limits | — |
+
+<a id="m-96"></a>
+### M-96 — Jobs read again when the priority rule changed
+
+| Field | |
+|---|---|
+| Value | 11 of 193 opportunities |
+| Definition / denominator | Jobs whose priority group was recomputed when the basis took in the count of saved turns |
+| Sample | 193 opportunities |
+| Period | 2026-12-09 |
+| Source | session record `navi-view-accepted-gap-resume-status` |
+| Kind | Session record |
+| System state | Live, one account |
+| Limits | — |
+
+<a id="m-97"></a>
+### M-97 — Merged lines that held a direct-evidence story
+
+| Field | |
+|---|---|
+| Value | Old instructions: 29 of 38 merges made, 20 dropping the direct story. With the rule: 5 of 38 made, none dropping it (22 left because nothing from the other story fit, 11 because a direct story would be dropped) |
+| Definition / denominator | Grouping-step merges holding a direct-evidence story, each set written twice |
+| Sample | 19 merges on six résumés, written twice |
+| Period | 2026-12-11 |
+| Source | commit `8b1036d` |
+| Kind | Controlled experiment |
+| System state | Offline, on one account's résumés |
+| Limits | Jev margins were thin; in 2 of the 5 kept lines detail was attached in a way neither story states (session record `merge-direct-evidence-rule`) |
+
+<a id="m-98"></a>
+### M-98 — Edited bullets linked to the right story
+
+| Field | |
+|---|---|
+| Value | 23 of 29 by Jev's reading vs 15 of 29 for the link as it stood (9 gains, 1 loss); about $0.003 of Jev readings |
+| Definition / denominator | Real person edits, each judged against the story its words describe |
+| Sample | 29 edits |
+| Period | 2026-12-13 |
+| Source | commit `a4709a0` |
+| Kind | Measured run |
+| System state | Beta |
+| Limits | The agent's own pre-set target (27) was not met; the owner's bar was "better than Live" |
+
+<a id="m-99"></a>
+### M-99 — Retired stories given to the writer through the alternates fill
+
+| Field | |
+|---|---|
+| Value | 8 of 24 stories for one job |
+| Definition / denominator | Stories in the writer's input that the person had retired |
+| Sample | One job |
+| Period | found 2026-11-09 |
+| Source | commit `195a4be` |
+| Kind | Measured run |
+| System state | Live data, read when found |
+| Limits | One job; the defect is [D-44](05-discrepancies.md#d-44) |
+
+<a id="m-100"></a>
+### M-100 — The editor on Claude Sonnet 5.5
+
+| Field | |
+|---|---|
+| Value | 9 of the first 24 Sonnet editor readings failed as unreadable JSON (0 of 54 on gpt-5-mini, a different system state); fixed by giving its two calls a schema. Listing what it considered first: false flags on 7 known-correct lines 8 of 21 → 0 of 21; certain errors caught 12 of 12 both ways; real errors caught 15 of 18 → 14 of 18; about 0.4 cents and 3 seconds more a reading |
+| Definition / denominator | Editor readings on Beta, and paid replays of recorded readings (20.6 cents) |
+| Sample | 24 readings; 3 readings each of recorded lines |
+| Period | 2026-12-11 → 2026-12-14 |
+| Source | commits `02dd89a`, `4409d43`; `app/resume/editor_review.py` (comment) |
+| Kind | Measured run |
+| System state | Beta |
+| Limits | Small samples |
+
+<a id="m-101"></a>
+### M-101 — Bullets written and wasted
+
+| Field | |
+|---|---|
+| Value | Live: 198 résumés, 4,118 bullets written, 438 wasted (10.6%), no related bullets yet. Beta the same day: 203 résumés, 4,293 written, 469 wasted (10.9%): chosen 3,247 / 366 (11.3%), related 34 / 24 (70.6%), spare room 1,012 / 79 (7.8%) |
+| Definition / denominator | Wasted = cut for the page or refused by checks, from stored rows |
+| Sample | All stored résumés |
+| Period | to 2026-12-12 |
+| Source | session record `bullets-written-wasted`; `app/resume/bullet_use.py` |
+| Kind | Session record |
+| System state | Live and Beta |
+| Limits | One account (Beta is its clone); the person's own removals not counted; never add the two lines together |
+
+<a id="m-102"></a>
+### M-102 — Coverage before and after the coverage rules
+
+| Field | |
+|---|---|
+| Value | Before: step 1 left out 6 of one long role's 21 winning stories, and the keep step cut two requirements' only bullets. After `cc788d9`: 49 requirements answered vs 44, 24 bullets vs 21, against the Live run on the same job |
+| Definition / denominator | Requirements answered and bullets printed |
+| Sample | One test run each |
+| Period | 2026-11-05 |
+| Source | commit `cc788d9`; session record `better-resume-overnight` |
+| Kind | Measured run |
+| System state | Copy of Live's database with candidate code vs Live |
+| Limits | One run; the losses are listed in the record |
+
+<a id="m-103"></a>
+### M-103 — Ten-step subheadings on one written résumé
+
+| Field | |
+|---|---|
+| Value | 7 headings, 4 pairs combined (a fifth refused at 28 words), 2 printed pages; Claude Haiku $0.0066, 327 Jev readings, 45 s |
+| Definition / denominator | One run of the ten steps |
+| Sample | One run |
+| Period | 2026-11-10 |
+| Source | commit `5059157` |
+| Kind | Measured run |
+| System state | Live run with the new code |
+| Limits | One run |
+
+<a id="m-104"></a>
+### M-104 — Chosen stories cut while fill-ins printed
+
+| Field | |
+|---|---|
+| Value | 15 chosen stories cut while 53 fill-ins printed, 12 of the 15 by the grouped fit |
+| Definition / denominator | Chosen stories lost to fill-ins before `161817a` and `16876e2` |
+| Sample | 10 postings |
+| Period | 2026-12-11 |
+| Source | commits `161817a`, `16876e2` |
+| Kind | Measured run |
+| System state | Live's code before the fix |
+| Limits | No after-figure published |
+
+<a id="m-105"></a>
+### M-105 — The first-person check over stored lines
+
+| Field | |
+|---|---|
+| Value | Found every real first-person line (10 bullets, 9 professional summaries, 2 role summaries) and none of 13 lines it would otherwise flag wrongly |
+| Definition / denominator | Lines flagged by the code check |
+| Sample | 4,976 written lines |
+| Period | 2026-12-13 |
+| Source | commit `5d56438` |
+| Kind | Replay |
+| System state | Beta records |
+| Limits | Calibrated and measured on the same lines |
+
+<a id="m-106"></a>
+### M-106 — Summary voice changes
+
+| Field | |
+|---|---|
+| Value | Briefs referring to the candidate: 2 of 3 → 0 of 15; role summaries in the first person: 5 of 18 → 0 of 15; grammar slips 0 → 0; sentence length 16.4 → 16.9 words |
+| Definition / denominator | Recorded requests written again with the new lines |
+| Sample | Recorded requests of 3 jobs, one long role |
+| Period | 2026-12-14 |
+| Source | commits `4a8e126`, `c4660d1` |
+| Kind | Controlled experiment |
+| System state | Recorded Beta requests, Claude Sonnet 5.5 |
+| Limits | One role; 15 words asked, both over |
+
+<a id="m-107"></a>
+### M-107 — Professional summaries opening in lowercase
+
+| Field | |
+|---|---|
+| Value | 7 of the last 17 opened with a lowercase fragment; the editor's correction was refused for 3 |
+| Definition / denominator | Summary openers |
+| Sample | 17 summaries |
+| Period | to 2026-10-31 |
+| Source | commit `c53c62a` |
+| Kind | Telemetry (from the commit) |
+| System state | Live `00eac95` era, gpt-5-mini |
+| Limits | Before the pattern; no after-count published |
+
+<a id="m-108"></a>
+### M-108 — Summary length with earlier work
+
+| Field | |
+|---|---|
+| Value | An earlier-work phrase of 34 words took one summary to 76 words against 70, the only one of Beta's last 77 over; fixed by `0c126a5` |
+| Definition / denominator | Summary words |
+| Sample | 1 run vs 77 summaries |
+| Period | 2026-12-15 |
+| Source | commit `0c126a5` |
+| Kind | Measured run |
+| System state | Beta |
+| Limits | No after-run published |
+
+<a id="m-109"></a>
+### M-109 — Page count after moving the fit behind the editor
+
+| Field | |
+|---|---|
+| Value | 3 of 3 résumés printed 2 pages (fit cut 5, 5 and 3); on Live's code one job printed 2 pages where the earlier order printed 3, with 1 real correction and 10 checks passing |
+| Definition / denominator | Printed pages |
+| Sample | 3 + 1 runs |
+| Period | 2026-12-14 |
+| Source | session records `faster-runs-beta`, `quality-fixes-live` |
+| Kind | Session record |
+| System state | Throwaway copies (Beta code) and Live's code |
+| Limits | Small sample |
+
+<a id="m-110"></a>
+### M-110 — The parked writer candidate
+
+| Field | |
+|---|---|
+| Value | The candidate (Claude Haiku 5.5, medium effort, requirements in view) improved five bullets in all three runs but regressed against Live in two of three; nothing shipped and Live kept its writer |
+| Definition / denominator | Candidate bullets compared with Live's on one role's saved stories, by the owner's better-than-Live rule |
+| Sample | 3 runs on one role |
+| Period | 2026-11-10 |
+| Source | session record `writer-work-parked` |
+| Kind | Session record |
+| System state | Copy of Live; the writer at the time (gpt-5-mini) |
+| Limits | One role; the candidate let the writer see requirements, which the shipped flow forbids. Earlier experiment numbers are in a private record and are not published |
+
+<a id="m-111"></a>
+### M-111 — Size and basis of the readers' needs and checklists
+
+| Field | |
+|---|---|
+| Value | Before `6af8fc8`, 98 of 199 readers' needs read "not on your record" for requirements Job Fit reads as partly shown (44 reviews with a no). A reader's decision turned on 1–5 requirements per no-verdict, against up to 19 on the older "Fix before you submit" list (68 no-verdicts, 2 named none). Each reader's checklist held 3–9 must-haves (mostly 5; 6 for both readers together), with about 20 optional requirements, 19 of them on the résumé (136 reviews both readers decided) |
+| Definition / denominator | Counts from stored readings |
+| Sample | 44, 68 and 136 reviews |
+| Period | 2026-12-14 |
+| Source | commit `6af8fc8`; `app/resume/review_work.py` (docstrings) |
+| Kind | Measured run |
+| System state | Beta |
+| Limits | One account; readers are model personas, not people |
+
+<a id="m-112"></a>
+### M-112 — Must-have lists that changed between readings
+
+| Field | |
+|---|---|
+| Value | 51 of 52 back-to-back readings of one job named a different must-have list (for example the recruiter swapped 2 of 6, the hiring manager 3 of 6) |
+| Definition / denominator | Readings whose must-have list differed from the one before |
+| Sample | 52 readings, one job |
+| Period | 2026-12-15 |
+| Source | `app/resume/coverage_review.py` (`first_must_haves` docstring) |
+| Kind | Measured run |
+| System state | Live, one account |
+| Limits | One job; the basis for freezing the first reading |
+
+<a id="m-113"></a>
+### M-113 — Time and cost moved out of the build by readers on press
+
+| Field | |
+|---|---|
+| Value | Readers and What's Next took 83–155 s of each 164–304 s run (6 runs), and about $0.031–0.033 and 50–110 s of each build (12 runs) |
+| Definition / denominator | Phase seconds and ledger cost before the change |
+| Sample | 6 runs; 12 runs |
+| Period | 2026-10-31 → 11-02 |
+| Source | session record `readers-on-press` |
+| Kind | Session record |
+| System state | Live before `173274d` (gpt-5-mini) |
+| Limits | Not re-measured after; a saving only when the person does not press |
+
+<a id="m-114"></a>
+### M-114 — Cost and time of related evidence
+
+| Field | |
+|---|---|
+| Value | 372–558 more Jev calls (1–1.5 cents) a run; selection about 1 s → 15–21 s; run 152–170 s vs 119–131 s; on one job 12 related bullets were written and all cut by the page fit |
+| Definition / denominator | First press after the change |
+| Sample | 3 Beta runs and 1 run of Live's code on a scratch copy |
+| Period | 2026-12-12 |
+| Source | session record `related-evidence`; commit `7d70eb2` |
+| Kind | Session record |
+| System state | Beta, and Live's code on a scratch copy |
+| Limits | First press only (answers are kept after) |
+
+<a id="m-115"></a>
+### M-115 — First Live résumé on Claude Sonnet 5.5
+
+| Field | |
+|---|---|
+| Value | 149 s and $0.331 in all ($0.298 Sonnet over 12 calls, $0.0066 Haiku subheadings, the rest Jev), 0 failed calls; the five parallel summary calls were $0.18 of it |
+| Definition / denominator | `model_execution` rows of one résumé run |
+| Sample | One run |
+| Period | 2026-12-11 |
+| Source | session record `default-model-claude-sonnet` |
+| Kind | Session record |
+| System state | Live, Sonnet default |
+| Limits | One run; not a trend. The record's gpt-5-mini average (sample not stated) is a different system state and is not set beside it |
+
+<a id="m-116"></a>
+### M-116 — Live's last 30 days on gpt-5-mini
+
+| Field | |
+|---|---|
+| Value | 61 résumés, $3.60 on gpt-5-mini, 3.7M input and 1.3M output tokens |
+| Definition / denominator | gpt-5-mini calls in the ledger |
+| Sample | 30 days |
+| Period | to 2026-12-11 |
+| Source | session record `default-model-claude-sonnet` |
+| Kind | Session record |
+| System state | Live, gpt-5-mini default |
+| Limits | gpt-5-mini calls only; mostly one account |
+
+<a id="m-117"></a>
+### M-117 — One résumé after the quality fixes
+
+| Field | |
+|---|---|
+| Value | $0.290, two printed pages, all 10 written checks passing |
+| Definition / denominator | One run |
+| Sample | One run |
+| Period | 2026-12-14 |
+| Source | session record `quality-fixes-live` |
+| Kind | Session record |
+| System state | Throwaway copy of Beta's data on Live code `b2b1a5e` |
+| Limits | One run |
+
+<a id="m-118"></a>
+### M-118 — Routing reading for the application-form line
+
+| Field | |
+|---|---|
+| Value | Job-chat messages that ask nothing about a form read 0.67–0.70; 10 asks about a form's questions or answers read 0.79–0.96 |
+| Definition / denominator | Jev's routing reading |
+| Sample | 10 asks plus the ordinary messages read |
+| Period | 2026-12-16 |
+| Source | commit `1988317`; `app/reads/route.py` (comment) |
+| Kind | Measured run |
+| System state | Live messages, one account |
+| Limits | Small sample |
+
+<a id="m-119"></a>
+### M-119 — Cost of single Navi uses
+
+| Field | |
+|---|---|
+| Value | A 5-turn test of Navi's view on the odds: $0.0233. Assessing a 10-requirement posting against 9 pieces (Jev plus one job-summary call): about $0.006. One Navi review turn: about $0.003–0.004 plus about 14 Jev calls. Search my record for this: about $0.0003 a press |
+| Definition / denominator | Measured charges of single runs |
+| Sample | Single runs |
+| Period | 2026-12-09 → 2026-12-15 |
+| Source | session records `navi-view-accepted-gap-resume-status` ($0.0233), `opportunities-workspace` ($0.006; the review turn), `checklist-risk-and-ask-first` ($0.0003) |
+| Kind | Session record |
+| System state | Beta |
+| Limits | Single runs; not a distribution |
+
+<a id="m-120"></a>
+### M-120 — Quick read against the full read
+
+| Field | |
+|---|---|
+| Value | The same strong-or-not answer on 94.5% of requirements (23 lost, 23 gained) with about a tenth of the Jev questions; reading every nominated story: 94.8%; six: 93%; three: 88% |
+| Definition / denominator | Quick read replayed from Jev's stored answers of full assessments |
+| Sample | 16 assessments, 830 requirements |
+| Period | 2026-12-10 |
+| Source | commit `f5b01b6`; `app/pipeline/stories.py` (comment) |
+| Kind | Replay |
+| System state | Beta data, full-way assessments |
+| Limits | One account's record; stored answers, not fresh calls |
+
+<a id="m-121"></a>
+### M-121 — Fit labels from the quick read
+
+| Field | |
+|---|---|
+| Value | The fit label unchanged on 14 of 16 roles (2 Strong → Partial, none the other way); weighted fit 2.9 points apart on average; 784 of 830 requirement answers the same |
+| Definition / denominator | Quick vs full on the same roles, from stored answers |
+| Sample | 16 roles |
+| Period | 2026-12-10 |
+| Source | session record `discover-site-search-shortlist` |
+| Kind | Session record |
+| System state | Beta |
+| Limits | Free check from stored answers; one account |
+
+<a id="m-122"></a>
+### M-122 — Cost of the quick read
+
+| Field | |
+|---|---|
+| Value | $0.0176 a role on average ($0.0107–$0.0247), 251 story questions a role vs 3,214 in full; a full assessment about $0.06–$0.14; run total $0.41 |
+| Definition / denominator | Measured charges of one shortlisting run |
+| Sample | 21 quick reads, one run |
+| Period | 2026-12-10 |
+| Source | session record `discover-site-search-shortlist` |
+| Kind | Session record |
+| System state | Beta |
+| Limits | One run |
+
+<a id="m-123"></a>
+### M-123 — First real site search
+
+| Field | |
+|---|---|
+| Value | 30 results (25 open, 5 closed); two full assessments at $0.059 (26 requirements) and $0.141 (68); the search took 223 s for three pages |
+| Definition / denominator | One search and its shortlist |
+| Sample | One run |
+| Period | 2026-12-10 |
+| Source | commit `9eacdd8` |
+| Kind | Measured run |
+| System state | Beta |
+| Limits | One run; led to the per-requirement cost estimate |
+
+<a id="m-124"></a>
+### M-124 — Discover use before the one-page redesign
+
+| Field | |
+|---|---|
+| Value | Compare opened 0 times; suggestions from feedback used 0 times; apply kits started from Discover 0 (all 28 kits for Discover jobs started from the job page) |
+| Definition / denominator | The owner's own requests |
+| Sample | One account |
+| Period | 2026-10-20 → 12-14 |
+| Source | session record `discover-one-search-mockup` |
+| Kind | Session record |
+| System state | Live |
+| Limits | One person; informed removing Compare and the kit buttons |
+
+<a id="m-125"></a>
+### M-125 — Openings with no employer name
+
+| Field | |
+|---|---|
+| Value | 135 |
+| Definition / denominator | Openings whose board API gave no employer, before the fix |
+| Sample | One account's openings |
+| Period | 2026-12-21 |
+| Source | commit `94bd7bd` |
+| Kind | Measured run (read-only count) |
+| System state | Live |
+| Limits | Count before the fix; existing jobs change only when read again |
+
+<a id="m-126"></a>
+### M-126 — Job Fit Performance coverage
+
+| Field | |
+|---|---|
+| Value | 79 applications, 24 listed (20 rejected, 4 interviewing), 4 with a fit; an earlier check: 78 applications, 31 with a fit (all retrospective), 6 reached interviewing |
+| Definition / denominator | Rolled-back checks of the page's data |
+| Sample | One account |
+| Period | 2026-11-13 |
+| Source | session record `job-fit-performance` |
+| Kind | Session record |
+| System state | Live |
+| Limits | Too few fits for any band comparison (the page's own 5+ rule) |
+
+<a id="m-127"></a>
+### M-127 — Cost of the example walkthrough
+
+| Field | |
+|---|---|
+| Value | $0.0387 for the paid run; recording one piece about $0.0013 (nine $0.012) |
+| Definition / denominator | Measured charges |
+| Sample | One walkthrough |
+| Period | 2026-12-08 |
+| Source | `app/journey/example_walkthrough.py` (docstring; per piece); session record `opportunities-workspace` ($0.0387) |
+| Kind | Measured run (per piece); session record (paid run) |
+| System state | Beta |
+| Limits | One run |
+
+<a id="m-128"></a>
+### M-128 — Time to open the row menu
+
+| Field | |
+|---|---|
+| Value | About 450 ms on an assessed job |
+| Definition / denominator | Timed on Beta |
+| Sample | A few openings |
+| Period | 2026-12-09 |
+| Source | session record `opportunities-workspace` |
+| Kind | Session record |
+| System state | Beta |
+| Limits | A few samples |
+
+<a id="m-129"></a>
+### M-129 — Time to write a reminder's prep
+
+| Field | |
+|---|---|
+| Value | 12–14 s for a 24-hour email (budget 45 s) |
+| Definition / denominator | One rolled-back check |
+| Sample | One reminder |
+| Period | 2026-11-13 |
+| Source | session record `interview-reminders` |
+| Kind | Session record |
+| System state | Live |
+| Limits | One sample |
+
+<a id="m-130"></a>
+### M-130 — Introductions before and after `7db5086`
+
+| Field | |
+|---|---|
+| Value | Unsupported lines 16 → 3; ready 8 → 17 of 24; untold reasons said as a feeling or mission 11 of 12 → 0 of 17; unsourced figures, revoked words and overstated ownership 0 → 0; current role said 0 → 22 of 22; lines of four or more items 17 → 15; writer cost $0.00246 → $0.00239 a call |
+| Definition / denominator | Same inputs, two runs each, before and after |
+| Sample | 12 cases × 2 runs ($0.152) |
+| Period | 2026-11-02 |
+| Source | commit `7db5086`; session record `intro-evidence-selection` |
+| Kind | Controlled experiment |
+| System state | Beta |
+| Limits | Small; 3 of 12 cases real, one account; lists not solved |
+
+<a id="m-131"></a>
+### M-131 — Calibration of the coach's and application chat's Jev readings
+
+| Field | |
+|---|---|
+| Value | Concrete sentences 0.66–0.97 vs labels 0.07–0.44; interest-to-explore reasons 0.83–0.85 vs feeling or mission lines 0.11–0.50. Pieces holding a named work 0.74–0.99, other nearby pieces ≤ 0.65, no-work messages ≤ 0.20 (14 messages); "names" 0.45+ vs ≤ 0.15 (24); "missed" 0.82–0.96 vs real disputes ≤ 0.18 (14). Work told ≥ 0.59 vs feedback, approval or moving on ≤ 0.42 (52 messages, 78 sentences; 117 + 143 readings, $0.0042). The introduction lead's best piece ranked 19th of 60, beyond the 8 read, so the lead reads 24. "Another example": requests 0.69–0.98, other messages 0.03–0.33 (34 messages; paid check $0.0513, every request left the earlier work) |
+| Definition / denominator | Jev readings behind the thresholds |
+| Sample | Small message sets |
+| Period | 2026-11-02 → 2026-12-13 |
+| Source | commits `7db5086`, `b11ad64`, `4176e43`, `bb384d4`, `2c6770f`, `664d63a`, `b2eec32`; `app/journey/heard.py`, `app/journey/answer.py` (comments); session record `application-chat` (the paid check) |
+| Kind | Replay |
+| System state | Beta, or a copy of Live |
+| Limits | One account's messages; calibrated and checked on the same sets |
+
+<a id="m-132"></a>
+### M-132 — Paid replays of coach and application-chat fixes
+
+| Field | |
+|---|---|
+| Value | Coach-tool replays about $0.045–$0.054 each, one replayed turn 86 s (over the coach's own 75 s mark); the application-chat record-card fix proven on 5 Beta replays, $0.115 |
+| Definition / denominator | Measured charges of replays of real sessions |
+| Sample | 7 and 5 replays |
+| Period | 2026-11-12 → 11-15 |
+| Source | session records `coach-evidence-tools`, `application-chat` |
+| Kind | Session record |
+| System state | Copy of Live; Beta |
+| Limits | Small samples |
+
+<a id="m-133"></a>
+### M-133 — The provider retirement on Live
+
+| Field | |
+|---|---|
+| Value | Résumé runs failed on Live from 17:28 UTC (the first "deprecated" answer) to the schema fix's deploy at 17:56 UTC on 2026-12-11; the default was switched at 17:44, and the first Claude Sonnet 5.5 run failed at its first calls, at $0, on the schema |
+| Definition / denominator | Timestamps of failed runs |
+| Sample | One incident |
+| Period | 2026-12-11 |
+| Source | session record `default-model-claude-sonnet` |
+| Kind | Session record |
+| System state | Live |
+| Limits | OpenAI's notice was six months earlier, on its deprecation page only |
+
+<a id="m-134"></a>
+### M-134 — Structured-output schemas accepted by Claude Sonnet 5.5
+
+| Field | |
+|---|---|
+| Value | 25 of 25 résumé and shared schemas accepted; 5 needed rewording |
+| Definition / denominator | Acceptance on the token-counting endpoint, which costs nothing |
+| Sample | 25 schemas |
+| Period | 2026-12-11 |
+| Source | commit `1b859ae` |
+| Kind | Measured run (free check) |
+| System state | Code at the fix |
+| Limits | Acceptance only, not the quality of the answers |
+
+<a id="m-135"></a>
+### M-135 — Runner throughput by work at once
+
+| Field | |
+|---|---|
+| Value | 2 at once: about 1,110 model and Jev calls a minute; 3: 1,000–1,300; 16: 150–650, with the runner at 100% of one CPU (rolled back after 6 minutes). Each assessment took 128–588 s and about $0.08 (about 2,200 Jev readings), over 27 assessments |
+| Definition / denominator | Calls a minute from the ledger while the owner's queued assessments ran |
+| Sample | 27 assessments, one account |
+| Period | 2026-12-09 |
+| Source | commits `03d0a5d`, `cf7f4e1`; session record `unlimited-jobs-account` |
+| Kind | Measured run |
+| System state | Live |
+| Limits | One account's assessments; the basis of the two-at-a-time decision |
+
+<a id="m-136"></a>
+### M-136 — Runner stall
+
+| Field | |
+|---|---|
+| Value | No work claimed for about 12 hours (2026-12-08 06:26 → 18:42 UTC) on Live and Beta while the service reported itself running; slots were lost one per failed claim |
+| Definition / denominator | Time with queued work and no claim |
+| Sample | One incident |
+| Period | 2026-12-02 → 2026-12-08 |
+| Source | commit `ec27aee`; session record `background-runner-process` |
+| Kind | Session record |
+| System state | Live and Beta |
+| Limits | Restarted by hand with the owner's OK; fixed at the source the same day |
+
+<a id="m-137"></a>
+### M-137 — Backup clean-up
+
+| Field | |
+|---|---|
+| Value | 636 old backups removed (47 GB); disk use 88% → 30%; every kept dump passed `pg_restore --list`. 22 Live pre-deploy backups are named in the session records for 2026-12-14 → 12-18 |
+| Definition / denominator | Backups removed by the retention rule; dumps named in records |
+| Sample | Host |
+| Period | 2026-12-12; 2026-12-14 → 12-18 |
+| Source | session records (backup-retention note, 2026-12-12), `beta-live-unified` |
+| Kind | Session record |
+| System state | Host |
+| Limits | The retention script is outside the repository; records may be incomplete |
+
+<a id="m-138"></a>
+### M-138 — Registry, seeds and exemptions
+
+| Field | |
+|---|---|
+| Value | 72 capabilities (rules 23, language model 21, Jev 20, embeddings 4, outside service 4) in 10 flows (67 in 9 at `00eac95`); 54 governed document seeds (49); 37 declared ungoverned stages (33); the model-assignment seed names 26 tasks (17 on Claude Haiku 5.5, 9 recommendation only); 39 background-work kinds (32) |
+| Definition / denominator | Static counts |
+| Sample | Code |
+| Period | at `e900315` |
+| Source | `app/capabilities.py`; `app/documents/seeds/`; `app/governance/execution.py`; `app/operations.py` |
+| Kind | Measured run (static count) |
+| System state | Code at `e900315` |
+| Limits | Seeds are not the documents in force on Live ([D-27](05-discrepancies.md#d-27)) |
+
+<a id="m-139"></a>
+### M-139 — Jev credits used up
+
+| Field | |
+|---|---|
+| Value | Every Jev call was refused for about 11 hours until the owner added credits; a Beta run completed with 604 refused readings |
+| Definition / denominator | Refused Jev readings |
+| Sample | One incident |
+| Period | 2026-12-12 → 12-13 |
+| Source | session record `jev-credits-refusals` |
+| Kind | Session record |
+| System state | Live and Beta (one shared credential) |
+| Limits | Basis of [D-54](05-discrepancies.md#d-54) |
+
+<a id="m-140"></a>
+### M-140 — Commits since the last release and since extraction
+
+| Field | |
+|---|---|
+| Value | `00eac95..e900315`: 208 non-merge commits, all 208 with a Claude co-author trailer (149 Claude Opus 5.5, 59 Claude Fable 5.2), 1 merge; about 94 messages cite a decision or request of the owner (84 say "product owner"); busiest days 2026-12-14 (50), 11-13 (15), 12-09 (15); `git diff --shortstat`: 316 files, +45,064 / −2,904 lines. Since extraction (`0a83529`, 2026-10-03 → `e900315`): 1,064 non-merge commits, 1,017 with a Claude trailer, 130 merges |
+| Definition / denominator | `git log --no-merges` over the ranges; trailer count by `Co-Authored-By: Claude`; owner citations by a rough text search |
+| Sample | Commits reachable from `e900315` |
+| Period | 2026-10-03 → 2026-12-21 |
+| Source | Git |
+| Kind | Measured run (repository count) |
+| System state | Repository at `e900315` |
+| Limits | Counts are size, not quality; trailers record co-authorship, not the split of work; the owner-citation count is rough. Live's history only: commits on Beta-only and unreleased branches are excluded, and from 10-28 to 12-14 Live was rebuilt by cherry-pick |
+
+<a id="m-141"></a>
+### M-141 — Commits per ISO week since the last release
+
+| Field | |
+|---|---|
+| Value | W44 17 · W45 10 · W46 38 · W47 13 · W48 0 · W49 0 · W50 55 · W51 72 · W52 3 |
+| Definition / denominator | Non-merge commits by author date, `00eac95..e900315` |
+| Sample | 208 commits |
+| Period | 2026-10-26 → 2026-12-21 |
+| Source | Git |
+| Kind | Measured run (repository count) |
+| System state | Repository at `e900315` |
+| Limits | No commit on any branch from 2026-11-19 to 12-07 |
+
+<a id="m-142"></a>
+### M-142 — Test functions
+
+| Field | |
+|---|---|
+| Value | 4,244 test functions in 272 files at `e900315` (4,235 at `3bb67d8`; 3,548 in 230 at `00eac95`) |
+| Definition / denominator | Static `def test_` count under `tests/` |
+| Sample | Whole test tree |
+| Period | at `e900315` |
+| Source | `tests/` |
+| Kind | Measured run (static count) |
+| System state | Code at `e900315` |
+| Limits | Functions are not collected cases (parametrization not expanded); many tests stand in for Jev and embeddings |
+
+<a id="m-143"></a>
+### M-143 — Last recorded full-suite runs on Live code
+
+| Field | |
+|---|---|
+| Value | 4,704 passed and 5 failed on `af84408` (2026-12-18, the parent of `3bb67d8`, Live before `e900315`); earlier 4,476 and 4,545 (12-14), 4,604 and 4,672 (12-15), each with the same 5 failures; 4,260 passed and 3 failed on `ec27aee` (12-08). Before the `e900315` deploy: only the 5 known failures, pass count not recorded |
+| Definition / denominator | The suite's own result |
+| Sample | Full local runs |
+| Period | 2026-12-08 → 2026-12-21 |
+| Source | session records `beta-live-unified`, `quality-fixes-live`, `background-runner-process`, `discover-employer-names` |
+| Kind | Session record |
+| System state | Full suite on the Live code (local run) |
+| Limits | Skips not recorded; the five failures' cause not recorded; one full run takes about 11 minutes |
+
+<a id="m-144"></a>
+### M-144 — Test functions in sharing, the connector and onboarding
+
+| Field | |
+|---|---|
+| Value | `tests/sharing` 62 → 65; `tests/mcp_beta` 16 → 80 (64 for the submission flow); `test_resume_import.py` 21 → 33; `tests/web/test_first_five.py` 43 → 46; new: `test_looking_for.py` 12, `test_concept_vectors.py` 4, `test_posting_read_early.py` 4, `test_consent_choice.py` 6 |
+| Definition / denominator | `def test_` count per file |
+| Sample | Files listed |
+| Period | `00eac95` vs `3bb67d8` |
+| Source | `tests/` (static count) |
+| Kind | Measured run (static count) |
+| System state | Code at `00eac95` and `3bb67d8`; the files are unchanged at `e900315` |
+| Limits | Functions, not parametrized cases |

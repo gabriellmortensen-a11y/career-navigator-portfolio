@@ -38,6 +38,12 @@ A person applying to many jobs needs this to be fast, cheap and stable, or the p
 - **I set the evidence bar for model changes:** a budget-capped trial on a copy of Live. I then
   approved Haiku for short tasks and rejected Sonnet for résumés on cost
   ([M-19](../evidence/04-metric-ledger.md#m-19), [M-20](../evidence/04-metric-ledger.md#m-20)).
+- **I set that bar aside once, under a provider retirement.** On 2026-12-11 OpenAI retired
+  gpt-5-mini, and résumé runs on Live failed. I moved every task without an assigned model to Claude
+  Sonnet 5.5 by host setting, without a Beta check or the full suite: *"lets get live on anthropic
+  model without doing full tests too since this is just a model change and not code change."*
+  ([DEC-112](../product/07-decision-log.md#dec-112), [P-40](../evidence/03-claim-index.md#p-40)).
+  It needed a code fix the same hour ([P-42](../evidence/03-claim-index.md#p-42)).
 - **I approve every paid experiment in advance**, at any amount, and refuse quoted estimates as
   costs.
 - I did not design the experiments' statistics. The agents did, and I accepted or rejected the
@@ -92,18 +98,31 @@ This echoes the earlier build's lesson: repeatability comes from persistence, no
 
 | Task | Model | Basis |
 |---|---|---|
-| Short tasks: chat, interview stages, research brief, claim extraction | Claude Haiku | Comparable answers on replays, faster and cheaper (chat 8 s vs 13 s, about half the cost) |
-| Résumé work | gpt-5-mini | Haiku counted fewer relevant accomplishments on 4 of 6 postings; Sonnet about 3× the cost |
-| Reviewer | gpt-5-mini, held constant | "So every résumé's verdict can be compared with every other's" |
+| Short tasks: chat, interview stages, research brief, claim extraction | Claude Haiku | Comparable answers on replays, faster and cheaper (chat 8 s vs 13 s, about half the cost) ([M-19](../evidence/04-metric-ledger.md#m-19)) |
+| Résumé subheadings | Claude Haiku | Assigned by the owner with the ten-step design ([DEC-87](../product/07-decision-log.md#dec-87)) |
+| Résumé work: selector, writers, summaries, editor | Claude Sonnet 5.5, the default since 2026-12-11 | gpt-5-mini was kept for résumé work after a 2026-10-19 trial (Haiku counted fewer relevant accomplishments on 4 of 6 postings; Sonnet about 3× the cost, [M-20](../evidence/04-metric-ledger.md#m-20)). That conclusion ended when OpenAI retired gpt-5-mini ([P-40](../evidence/03-claim-index.md#p-40)) |
+| Readers (recruiter, hiring manager) | Claude Sonnet 5.5, the default since 2026-12-11 | Held constant on gpt-5-mini until then, "so every résumé's verdict can be compared with every other's". Verdicts before and after that date come from different models, with no re-calibration recorded ([D-51](../evidence/05-discrepancies.md#d-51)) |
 
-Each choice and its reason live in a versioned document. A model check can replay real prompts
+Each assignment and its reason live in a versioned document. A model check can replay real prompts
 through candidates and recommends without switching ([P-07](../evidence/03-claim-index.md#p-07)).
+The default for every unassigned task is a host setting, not that document, so the largest routing
+change of the period wrote no document version and no who or why
+([P-02](../evidence/03-claim-index.md#p-02), [D-52](../evidence/05-discrepancies.md#d-52)). The
+code's built-in default and the document's recommendations still name gpt-5-mini
+([D-49](../evidence/05-discrepancies.md#d-49)).
 
 ## Implementation
 
-- **One governed boundary** for every call. No fallbacks. Unpriced models refused. Every call
+- **One governed boundary** for every call. No automatic failover to another model. Unpriced models refused. Every call
   recorded with tokens (cached and reasoning separately), cost, seconds and outcome
-  ([P-01](../evidence/03-claim-index.md#p-01), [P-03](../evidence/03-claim-index.md#p-03)).
+  ([P-01](../evidence/03-claim-index.md#p-01), [P-03](../evidence/03-claim-index.md#p-03)). Since
+  2026-12-13 an answer that was billed but could not be used is recorded with what it cost; before,
+  it was recorded at $0.
+- **Schemas Claude accepts.** Claude refuses some limits in a structured-output schema. Each is said
+  in the schema's description instead, and code checks the answer against the full schema, so an
+  answer past a limit is refused whole, never trimmed ([P-42](../evidence/03-claim-index.md#p-42)).
+  All 25 résumé and shared schemas were accepted after 5 were reworded
+  ([M-134](../evidence/04-metric-ledger.md#m-134)).
 - **Jev calls priced** from the tokens it reports. They had been recorded at $0 until 2026-10-14
   ([P-18](../evidence/03-claim-index.md#p-18)).
 - **Prompt caching** for Claude calls. Chat sends stable context first. Cost accounting counts cache
@@ -114,7 +133,10 @@ through candidates and recommends without switching ([P-07](../evidence/03-claim
   - a separate, lower-priority runner process, after background work pushed pages to 4–6 s
     ([M-29](../evidence/04-metric-ledger.md#m-29));
   - low reasoning effort for plain chat questions, about 45% less time
-    ([M-36](../evidence/04-metric-ledger.md#m-36)).
+    ([M-36](../evidence/04-metric-ledger.md#m-36));
+  - the résumé's recruiter and hiring-manager readers moved onto the person's press: they had taken
+    83–155 s of each 164–304 s run ([M-113](../evidence/04-metric-ledger.md#m-113),
+    [A-136](../evidence/03-claim-index.md#a-136)).
 
 ## Verification: guarding against measuring noise
 
@@ -132,14 +154,21 @@ The most important evaluation result in this project was a **reversal**:
 
 | Measure | Value | Basis |
 |---|---|---|
-| Language-model cost of a résumé | ≈ $0.11 | 32 Live résumés ([M-03](../evidence/04-metric-ledger.md#m-03)) |
-| Résumé wall clock | median 207 s | Same ([M-05](../evidence/04-metric-ledger.md#m-05)) |
+| Language-model cost of a résumé (gpt-5-mini, October) | ≈ $0.11 | 32 Live résumés ([M-03](../evidence/04-metric-ledger.md#m-03)) |
+| Résumé wall clock (gpt-5-mini, October) | median 207 s | Same ([M-05](../evidence/04-metric-ledger.md#m-05)) |
 | Evidence-chat call | mean $0.0033, p50 11.5 s | 108 Live calls ([M-21](../evidence/04-metric-ledger.md#m-21)) |
-| Chart My Course | No language-model calls | Jev + embeddings + code ([A-05](../evidence/03-claim-index.md#a-05)). *Note, 2026-10-31: since 2026-10-27, one stated exception reads a line that lists several asks ([DEC-47](../product/07-decision-log.md#dec-47), [M-67](../evidence/04-metric-ledger.md#m-67))* |
+| Assess my fit (the flow is still named Chart My Course in code) | Assessment by Jev, embeddings and code, with two stated model steps | One Claude Haiku call reads a requirement line that lists several asks, and one call reads the posting once for what the job is about and the order of its qualifications. A failure of either never stops the assessment ([A-05](../evidence/03-claim-index.md#a-05), [A-124](../evidence/03-claim-index.md#a-124), [A-125](../evidence/03-claim-index.md#a-125)) |
 
 *Note, 2026-10-31: the résumé figures above are from 2026-10-21 → 10-24. After the 2026-10-29 speed
 route a résumé run is a different system state, reported side by side, not as a trend
 ([M-60](../evidence/04-metric-ledger.md#m-60)).*
+
+*Note, 2026-12-21: the October figures, and the model use recorded on Live in late October
+([M-67](../evidence/04-metric-ledger.md#m-67)), are dated history: since 2026-12-11 the calls that
+fell to gpt-5-mini fall to Claude Sonnet 5.5. The one Live résumé measured on Sonnet took 149 s and
+$0.331 in all, and its five parallel summary calls were $0.18 of that, with no prompt-cache reads
+([M-115](../evidence/04-metric-ledger.md#m-115), [D-59](../evidence/05-discrepancies.md#d-59)). One
+run is not a cost per résumé, and it is a different system state from the October figures.*
 
 **The cheapest path also agreed better with the reference available.** Jev kept more of the
 directly relevant evidence than embedding similarity did, measured against a model reader's
@@ -150,15 +179,20 @@ evidence didn't have. That effect was not measured separately.
 
 - **The references are models.** Experiments compare against a model's top 3 or a model reader's
   verdicts. The assessment is calibrated against model reviewer personas. None of it is validated
-  against human recruiters ([D-19](../evidence/05-discrepancies.md#d-19)).
+  against human recruiters ([D-19](../evidence/05-discrepancies.md#d-19)). A display of fit bands
+  beside real application outcomes exists; it is a display, not a calibration.
+- **The reference moved.** The reviewer personas the assessment was calibrated against changed model
+  on 2026-12-11, and no re-calibration is recorded ([D-51](../evidence/05-discrepancies.md#d-51)).
 - **Measurement gaps:**
   - per-call seconds are not recorded for the writer, selector and reviewers;
   - the run total is an account-wide ledger difference, inflated by concurrent work ($0.19 recorded
-    vs $0.11 attributable) ([D-21](../evidence/05-discrepancies.md#d-21));
-  - first-pass writer quality vs editor fixes, which the project rules require, is not yet measured
+    vs $0.11 attributable, in October) ([D-21](../evidence/05-discrepancies.md#d-21));
+  - first-pass writer quality vs editor fixes, which the project rules require, is not yet measured.
+    The code checks added in December report on the résumé; they are not that measure
     ([P-17](../evidence/03-claim-index.md#p-17)).
 - **Small samples.** The model-routing evidence rests on single runs and small replays. The trial
-  database was dropped, so only its recorded conclusions remain.
+  database was dropped, so only its recorded conclusions remain. The move to Claude Sonnet 5.5 rests
+  on one measured Live run ([P-40](../evidence/03-claim-index.md#p-40)).
 - **The shipped combination** (cosine + Jev + stories) has not itself been re-measured against the
   October reference set.
 
@@ -171,3 +205,7 @@ evidence didn't have. That effect was not measured separately.
 3. **The cost conversation changed from "which model is cheapest" to "which decisions need a model
    at all".** The biggest savings came from removing model calls from ranking and state decisions,
    not from swapping models.
+4. **A provider can decide the routing.** OpenAI's retirement notice was six months earlier, on its
+   deprecation page only. On 2026-12-11 résumé runs failed on Live from the first "deprecated" answer
+   at 17:28 UTC until the schema fix was deployed at 17:56 UTC
+   ([M-133](../evidence/04-metric-ledger.md#m-133)).

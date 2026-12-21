@@ -42,13 +42,14 @@ link to it.
 
 ## Versions
 
-**This release: Portfolio 2026.10.1** (2026-10-31). The portfolio uses calendar versioning
+**This release: Portfolio 2026.12.0** (2026-12-21). The portfolio uses calendar versioning
 (`YYYY.MM.patch`), so its versions can never be confused with section versions, the historical layer
 versions, or the application's commit identifiers.
 
 | Portfolio release | Knowledge | Product | Applications | Describes application | Baseline |
 |---|---|---|---|---|---|
-| **2026.10.1** (2026-10-31) | **3.1** | **4.1** | **5.0** | Live `00eac95` (2026-10-31). Since 2026-10-28 Beta is a separate line ([P-37](evidence/03-claim-index.md#p-37)) | Unchanged |
+| **2026.12.0** (2026-12-21) | **4.0** | **5.0** | **6.0** | Live `e900315` (2026-12-21). Since 2026-12-14 Beta and Live share one branch line; Beta runs a change first and Live takes the same commits on the owner's word (on 2026-12-21 Beta carried one change not yet on Live) ([P-39](evidence/03-claim-index.md#p-39)) | Unchanged |
+| 2026.10.1 (2026-10-31) | 3.1 | 4.1 | 5.0 | Live `00eac95` (2026-10-31). From 2026-10-28 to 2026-12-14 Beta was a separate line ([P-37](evidence/03-claim-index.md#p-37), superseded) | Unchanged |
 | 2026.10.0 (2026-10-25) | 3.0 | 4.0 | 4.0 | Live `7322289` (2026-10-24); Beta `2a5f749`, identical tree | Case-study source package of 2026-09-30, earlier build `38f4bbf` |
 | *(historical, not a portfolio release)* | 2.2 (2026-07-08) | 3.0 (2026-07-08) | 3.0 (2026-07-08) | None: written before the software | — |
 
@@ -86,6 +87,10 @@ Used in every section, the claim index and the case studies.
 **Other terms:**
 - **"Jev"** is an external probability model (TypeSafe's Jev). It is asked fixed, typed yes/no
   questions and returns probabilities. The product uses it to rank, select and decide states.
-- **"Model"** without qualification means a language model: gpt-5-mini, Claude Haiku, or gpt-5 for
-  measurement.
-- **"The reviewers"** are the app's two model personas (recruiter and hiring manager), never people.
+- **"Model"** without qualification means a language model. Since 2026-12-11 that is Claude Sonnet
+  5.5, the default for every task without an assigned model, or Claude Haiku 5.5 on the tasks
+  assigned to it ([P-40](evidence/03-claim-index.md#p-40), [P-41](evidence/03-claim-index.md#p-41)).
+  Figures dated before 2026-12-11 refer to the earlier OpenAI models: gpt-5-mini as the default, and
+  gpt-5 for measurement. Embeddings come from OpenAI and are not called "model" here.
+- **"The readers"** (called "the reviewers" in earlier releases) are the app's two model personas,
+  the recruiter and the hiring manager, never people.

@@ -4,6 +4,130 @@ This file records portfolio releases. Portfolio versions use calendar versioning
 independent of the section versions and of the application's commits
 ([COMPATIBILITY](COMPATIBILITY.md#versions)).
 
+## 2026.12.0 — 2026-12-21
+
+Describes Live seven weeks later. In that time the application gained an opportunity workspace with
+a Job Fit tab and an Apply tab, a review of gaps with Navi built on what each reader needs, Discover
+on one search page, interview reminders, evidence from connected assistants added only on the
+person's approval, and a faster import. On 2026-12-11 OpenAI retired the default model, and every
+task without an assigned model moved to Claude Sonnet 5.5. Since 2026-12-14 Beta and Live share one
+branch line again, Beta first. This release describes all of it, re-checks every earlier claim and
+discrepancy, and corrects what was wrong.
+
+**Pins:** Knowledge 4.0 · Product 5.0 · Applications 6.0 · describes Live `e900315` (2026-12-21),
+which is `3bb67d8` (2026-12-18) plus `94bd7bd`, `0277f13` and `e900315` (Discover reads employer
+names from the boards; the pasted-posting reader stops taking the far side of a dash, or a name
+after "with" followed by a comma, as the employer; a page that opened but could not be read is
+marked Not verified) · Beta and Live have shared one branch line since 2026-12-14 (Beta first) · baseline unchanged (the 2026-09-30 case-study source package,
+earlier build `38f4bbf`).
+
+### Added
+- **The opportunity workspace.** Opportunities grouped by application priority, each with its fit
+  beside the title, and an opportunity as two tabs, Job Fit and Apply; Job Fit Performance; interview
+  reminders ([Applications 01](applications/01-job-analysis-and-assessment.md#4-what-the-person-sees-and-controls),
+  [Applications 04](applications/04-discovery-to-application.md#2-the-opportunity-assess-close-gaps-write),
+  [Applications 05](applications/05-research-and-interview-prep.md#interview-reminders-with-what-to-prepare)).
+- **What the role is looking for.** One reading of the posting alone states what the job is about
+  and orders its qualifications ([A-124](evidence/03-claim-index.md#a-124),
+  [A-125](evidence/03-claim-index.md#a-125), [M-92](evidence/04-metric-ledger.md#m-92)).
+- **Reviewing gaps with Navi:** what each reader needs, the readers' must-have checklist with its
+  risk, Navi's bullets, and one gap at a time
+  ([Applications 02](applications/02-gap-conversations.md#what-each-reader-needs),
+  [Navi's bullets](applications/02-gap-conversations.md#navis-bullets)).
+- **Discover on one search page:** the job-board site search, the quick-read shortlist, Seen before,
+  Optimize my search, and employer names read from the boards
+  ([Applications 04](applications/04-discovery-to-application.md#1-discover-jobs)).
+- **Evidence from connected assistants,** added only on the person's approval, and **RESPELL**, the
+  fourth write operation, run once
+  ([Knowledge 02](knowledge/02-admission-and-acceptance.md#every-way-in),
+  [One writer, four operations](knowledge/02-admission-and-acceptance.md#one-writer-four-operations)).
+- **Résumés:** subheadings on every run (after the bullets are written, before the editor's one
+  pass), the printed-page fit after the editor, three written checks,
+  readers on the person's press, and related evidence for requirements with no chosen story
+  ([Applications 03](applications/03-resume-planning-writing-review.md#subheadings-in-long-roles),
+  [K-44](evidence/03-claim-index.md#k-44)).
+- **A new person's first steps:** projects imported, a faster save, the fit started when the save
+  finishes, Navi's four looking-for questions, and the Share your living résumé screen
+  ([Applications 06](applications/06-sharing-and-integrations.md#a-new-persons-first-steps),
+  [Making a link](applications/06-sharing-and-integrations.md#making-a-link)).
+- **The model switch,** how it was done and what it skipped
+  ([Product 04](product/04-model-routing-cost-latency.md#the-switch-from-gpt-5-mini-to-claude-sonnet-55-2026-12-11)).
+- **Where each working rule lives,** in code or only in the agents' instructions
+  ([Product 02](product/02-principles.md), [P-38](evidence/03-claim-index.md#p-38)).
+- **Evidence:** claims K-35–K-47, P-38–P-45 and A-124–A-161 (59); metrics M-83–M-144 (62);
+  discrepancies D-40–D-78 (39); decisions DEC-76–DEC-147 (72). DEC-144–DEC-147 are four working
+  rules I set before 2026-10-31, logged in this release
+  ([decision log](product/07-decision-log.md#working-rules-set-earlier-logged-in-this-release)).
+
+### Changed
+- **Knowledge 3.1 → 4.0:** connected assistants can submit evidence that only the person's approval
+  adds ([K-36](evidence/03-claim-index.md#k-36)); a fourth write operation, RESPELL, ran once
+  ([K-37](evidence/03-claim-index.md#k-37)); new rules for reading the record: a piece's project is
+  kept beside it ([K-35](evidence/03-claim-index.md#k-35)), and a role that ended more than ten years
+  ago never counts toward a requirement ([K-47](evidence/03-claim-index.md#k-47))
+  ([what changed](knowledge/00-README.md#what-changed-since-knowledge-31)).
+- **Product 4.1 → 5.0:** the default model moved from OpenAI to Claude Sonnet 5.5
+  ([P-40](evidence/03-claim-index.md#p-40)); model work runs through one queue for everybody
+  ([P-43](evidence/03-claim-index.md#p-43)); Beta and Live are one line again, and the Beta-only labs
+  were removed ([P-39](evidence/03-claim-index.md#p-39))
+  ([what changed](product/00-README.md#what-changed-since-product-41)).
+- **Applications 5.0 → 6.0:** capabilities added and removed. The opportunity workspace and priority
+  list replace the pane's labels and views; Discover's one search page, site search, shortlist and
+  Optimize; interview reminders; the Sharing screen replaces *Make a link*
+  ([what changed](applications/00-README.md#what-changed-since-applications-50)).
+- **Status changes:** subheadings Experimental → Verified ([A-99](evidence/03-claim-index.md#a-99));
+  the ChatGPT connector Limited → Verified ([A-56](evidence/03-claim-index.md#a-56)); rejection-stage
+  tracking Planned → Limited ([A-42](evidence/03-claim-index.md#a-42)).
+- **Dated figures are labeled with their system state.** Every cost and time figure from before
+  2026-12-11 belongs to the gpt-5-mini system, and the readers' calibration was made on gpt-5-mini
+  ([D-51](evidence/05-discrepancies.md#d-51)). They are kept, dated, and never set beside the Claude
+  figures as a trend.
+- **The discrepancies D-01–D-39** were each re-checked at `e900315`: 26 unchanged, 10 changed, 1 now
+  only a record lag; 27 entries updated. [D-10](evidence/05-discrepancies.md#d-10) now names nine
+  places where a language model still selects or decides.
+
+### Removed / superseded
+- The opportunities pane's labels and views, replaced by the priority list
+  ([A-79](evidence/03-claim-index.md#a-79), [A-80](evidence/03-claim-index.md#a-80) →
+  [A-148](evidence/03-claim-index.md#a-148)).
+- Live as its own cherry-picked line (2026-10-28 → 12-14) ([P-37](evidence/03-claim-index.md#p-37) →
+  [P-39](evidence/03-claim-index.md#p-39)).
+- The Beta-only labs (writing measurements, career themes, major outcomes, the evidence timeline) and
+  Navi over MCP: removed from Beta on 2026-12-14 and kept on branches only, on no running system
+  ([A-98](evidence/03-claim-index.md#a-98), [A-100](evidence/03-claim-index.md#a-100),
+  [A-158](evidence/03-claim-index.md#a-158)).
+- *Make a link* and the per-job sharing switches; older links keep answering until revoked
+  ([D-78](evidence/05-discrepancies.md#d-78)).
+
+### Corrected
+- [P-15](evidence/03-claim-index.md#p-15) and [D-04](evidence/05-discrepancies.md#d-04) counted 3,542
+  test functions at `00eac95`. A recount gives 3,548 ([D-60](evidence/05-discrepancies.md#d-60)).
+- [A-120](evidence/03-claim-index.md#a-120) said the portfolio test file held 7 tests. It held 13 at
+  `00eac95` and still does.
+- [A-94](evidence/03-claim-index.md#a-94) said résumé selection never offers a retired story, and
+  [K-05](evidence/03-claim-index.md#k-05) that one rule defines what is eligible. The alternates fill
+  could take a retired story until `195a4be`
+  (2026-12-14); it was found on 2026-11-09, when 8 of 24 stories given to the writer for one job
+  were retired ([D-44](evidence/05-discrepancies.md#d-44), [M-99](evidence/04-metric-ledger.md#m-99)).
+- [M-31](evidence/04-metric-ledger.md#m-31)'s 683 commits included 39 that are not in Live's history;
+  its limits now say so.
+- [INSPECT](INSPECT.md) counted 187 claims and 74 decisions. There were 188 and 75.
+
+### Verified for this release
+- Every earlier claim (188) was re-checked at `3bb67d8`, and at `e900315` where it rests on a changed
+  file: Knowledge 30 (19 hold, 11 reworded), Product 29 (20 hold, 8 reworded, 1 superseded), History
+  18 (all hold), Applications 111 (65 hold, 42 reworded, 2 superseded, 3 status changes)
+  ([evidence/06](evidence/06-verification-log.md#release-2026120-2026-12-21)).
+- The test surface was counted statically: 4,244 test functions in 272 files at `e900315`
+  ([M-142](evidence/04-metric-ledger.md#m-142)). The suite was not re-run for the portfolio; the last
+  recorded full run is 4,704 passed and 5 failed on `af84408`
+  ([M-143](evidence/04-metric-ledger.md#m-143)).
+- **No Live telemetry was queried, and no model or API spend was incurred** for this release. No
+  database, host, Beta or Live was contacted. The new numbers come from measured runs, experiments
+  and replays recorded in commits, static counts of the code, and session records.
+- The two withheld findings ([D-02](evidence/05-discrepancies.md#d-02), [D-17](evidence/05-discrepancies.md#d-17))
+  stay withheld.
+
 ## 2026.10.1 — 2026-10-31
 
 Describes Live a week later. The application gained an interview coach, an application chat, a chat

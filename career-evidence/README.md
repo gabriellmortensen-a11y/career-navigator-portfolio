@@ -14,7 +14,8 @@ of its own (see the [map](#where-each-statement-comes-from) below).
   `Founder / Product Leader` / `Apr 2026 – Present`. The importer matches an employer by name and a
   role by title, so the statements land on that role instead of creating a new one. April 2026 is
   the start date already on that role in the record. The portfolio's earliest dated artifacts are
-  from July 2026, so the last statement's "three and a half months" counts from July.
+  from July 2026, so the last statement's "five and a half months" counts from July to the release
+  of 2026-12-21.
 - **Written as a product owner, not an engineer.** Decisions I originated say *set*, *defined*,
   *required*, *ruled*, *chose* or *designed*. Work the agents proposed or measured, and I accepted,
   says *approved* or *accepted*. Features I put in front of users say *launched*. No statement claims
@@ -23,8 +24,8 @@ of its own (see the [map](#where-each-statement-comes-from) below).
 - **Qualifiers stay attached to numbers** ("one before/after run on 8 real projections", "32
   production résumés"). The résumé writer uses figures as written, so the record carries their limits.
 
-`tools/check_import.py` runs the application's own reader on this file. The result: one role, 39
-bullets, nothing unplaced, start `2026-04`.
+`tools/check_import.py` runs the application's own reader on this file. The result, with the
+reader of Live `e900315` (2026-12-21): one role, 39 bullets, nothing unplaced, start `2026-04`.
 
 ## How to import it
 
@@ -34,11 +35,22 @@ bullets, nothing unplaced, start `2026-04`.
    Product Leader*. If you have renamed that role since, edit the employer or title there to match.
 3. The **Résumé Writing Check** starts on upload and offers wording suggestions. Accept or decline
    each one. A suggestion that would change what a line claims is never offered.
-4. Press **Approve**. Each statement becomes an ADD Change Document under that role and is indexed.
+4. Press **Approve and save these 39 accomplishments**. Every statement is written first, as an ADD
+   Change Document under that role, and then all of them are indexed together in one pass
+   ([A-154](../evidence/03-claim-index.md#a-154)). Saving runs in the background. The page says how long it takes from your
+   account's own recent imports or, with none, from the measured pace of 0.51 s a piece
+   ([M-87](../evidence/04-metric-ledger.md#m-87)).
+5. While it saves, Navi may open on the right with the questions about what you're looking for that
+   you have neither answered nor skipped. Each is optional, and none calls a model
+   ([A-156](../evidence/03-claim-index.md#a-156)).
 
-**Expected cost:** roughly ten cents, paid by your own account. That is an *estimate* from
-2026-10-21 → 10-24 per-call averages: one concept-indexing model call per statement at about
-$0.0018, plus the writing check's editor call or calls. It is not a measured figure.
+**Cost:** paid by your own account, and not measured for this file. Indexing makes one
+concept-indexing model call per statement, eight at a time, on the application's default model
+(Claude Sonnet 5.5 since 2026-12-11, [P-40](../evidence/03-claim-index.md#p-40)), and the writing check makes its editor call or
+calls. The earlier estimate of roughly ten cents rested on gpt-5-mini's per-call averages of
+2026-10-21 → 10-24 and no longer applies. The nearest measured charge is a different file: an
+invented 34-piece résumé saved together with its first fit cost $0.104 on a throwaway copy of Live
+([M-90](../evidence/04-metric-ledger.md#m-90), one run). It includes the fit, so it is not a price for this import.
 
 ## Things to know before you import
 
@@ -50,7 +62,7 @@ $0.0018, plus the writing check's editor call or calls. It is not a measured fig
 - **Import this file once.** Imported bullets get position-based locators
   (`career-navigator-independent-founder-product-leader-01` … `-39`), and a locator may not be
   reused. A second import of the same role would be refused for every position already used. None
-  are used on Live today.
+  were used on Live as of 2026-10-31.
 
   This is a real limitation of the importer, recorded here rather than worked around. For later
   updates, add new statements through the evidence chat or Add Evidence.
@@ -62,7 +74,7 @@ $0.0018, plus the writing check's editor call or calls. It is not a measured fig
 | # | Statement (short) | Evidence |
 |---|---|---|
 | 1 | Founded and own Career Navigator | [Product 01](../product/01-problem-users-and-role.md), [Product 03](../product/03-system-architecture.md) |
-| 2 | Product owner without writing code; 652 of 683 commits co-authored by agents | [H-16](../evidence/03-claim-index.md#h-16), [M-31](../evidence/04-metric-ledger.md#m-31) |
+| 2 | Product owner without writing code; 1,017 of 1,064 commits in Live's history co-authored by agents | [H-16](../evidence/03-claim-index.md#h-16), [M-140](../evidence/04-metric-ledger.md#m-140) |
 | 3 | Discovery before representation | [Product 01](../product/01-problem-users-and-role.md#the-problem) |
 | 4 | Model proposes, person approves; single governed writer | [K-10](../evidence/03-claim-index.md#k-10), [H-03](../evidence/03-claim-index.md#h-03) |
 | 5 | One coherent body of work → composite foreign keys | [H-07](../evidence/03-claim-index.md#h-07), [K-01](../evidence/03-claim-index.md#k-01), [K-02](../evidence/03-claim-index.md#k-02) |
@@ -71,7 +83,7 @@ $0.0018, plus the writing check's editor call or calls. It is not a measured fig
 | 8 | Extraction: 5 / 6 / 5 / 7; clean-room test | [P-30](../evidence/03-claim-index.md#p-30) |
 | 9 | Data-loss incident → forced row-level security | [H-17](../evidence/03-claim-index.md#h-17), [P-12](../evidence/03-claim-index.md#p-12) |
 | 10 | Fix defects at the source | [Product 02 §3](../product/02-principles.md#3-defects-are-fixed-at-their-source-never-papered-over) |
-| 11 | Probability model selects; models reason and write | [Product 02 §4](../product/02-principles.md#4-jev-selects-models-reason-and-write) |
+| 11 | Probability model selects; models reason and write; nine places still use a language model | [Product 02 §4](../product/02-principles.md#4-jev-selects-models-reason-and-write), [D-10](../evidence/05-discrepancies.md#d-10) |
 | 12 | Accepted redesign: 1,164 → 68 judgments; 267 → 46 s; $0.45 → $0.04 | [M-22](../evidence/04-metric-ledger.md#m-22) |
 | 13 | 461 vs 413 of 531; 93% agreement | [M-23](../evidence/04-metric-ledger.md#m-23) |
 | 14 | Readings ranged by up to 3 major findings; acceptance reversed | [M-26](../evidence/04-metric-ledger.md#m-26) |
@@ -89,14 +101,14 @@ $0.0018, plus the writing check's editor call or calls. It is not a measured fig
 | 26 | Assess before writing; never submit | [A-37](../evidence/03-claim-index.md#a-37), [A-39](../evidence/03-claim-index.md#a-39) |
 | 27 | Apply kits: question sources decided in code | [A-38](../evidence/03-claim-index.md#a-38) |
 | 28 | Bounded, cited company research | [A-50](../evidence/03-claim-index.md#a-50), [A-51](../evidence/03-claim-index.md#a-51) |
-| 29 | Interview prep from chosen evidence; quick answers | [A-52](../evidence/03-claim-index.md#a-52), [A-53](../evidence/03-claim-index.md#a-53) |
-| 30 | Per-task model routing with evidence | [P-02](../evidence/03-claim-index.md#p-02), [M-19](../evidence/04-metric-ledger.md#m-19), [M-20](../evidence/04-metric-ledger.md#m-20) |
-| 31 | ≈ $0.11, 207 s, 17.6 bullets; one assessment run ≈ $0.02 (upper bound) | [M-03](../evidence/04-metric-ledger.md#m-03), [M-05](../evidence/04-metric-ledger.md#m-05), [M-07](../evidence/04-metric-ledger.md#m-07), [M-51](../evidence/04-metric-ledger.md#m-51) |
+| 29 | Interview coach: the role from the posting alone, answers from verified claims, footnoted lines; replaced the earlier preparation | [A-61](../evidence/03-claim-index.md#a-61), [A-62](../evidence/03-claim-index.md#a-62), [A-63](../evidence/03-claim-index.md#a-63), [A-64](../evidence/03-claim-index.md#a-64), [A-52](../evidence/03-claim-index.md#a-52) |
+| 30 | Per-task model routing with evidence; Claude Sonnet 5.5 as the default since 2026-12-11 | [P-02](../evidence/03-claim-index.md#p-02), [M-19](../evidence/04-metric-ledger.md#m-19), [M-20](../evidence/04-metric-ledger.md#m-20), [P-40](../evidence/03-claim-index.md#p-40) |
+| 31 | ≈ $0.11, 207 s, 17.6 bullets; one assessment run ≈ $0.02 (upper bound); all on gpt-5-mini, October 2026 | [M-03](../evidence/04-metric-ledger.md#m-03), [M-05](../evidence/04-metric-ledger.md#m-05), [M-07](../evidence/04-metric-ledger.md#m-07), [M-51](../evidence/04-metric-ledger.md#m-51) |
 | 32 | One governed boundary; measured cost only | [P-01](../evidence/03-claim-index.md#p-01), [P-03](../evidence/03-claim-index.md#p-03) |
 | 33 | Beta first; approved commits; full suite | [P-11](../evidence/03-claim-index.md#p-11) |
 | 34 | Durable work, separate worker, backup and rollback | [P-09](../evidence/03-claim-index.md#p-09), [P-10](../evidence/03-claim-index.md#p-10), [M-29](../evidence/04-metric-ledger.md#m-29) |
-| 35 | Privacy in the design | [P-14](../evidence/03-claim-index.md#p-14), [A-38](../evidence/03-claim-index.md#a-38), [A-55](../evidence/03-claim-index.md#a-55), [A-56](../evidence/03-claim-index.md#a-56) |
-| 36 | Capability registry: 45 capabilities, 6 flows | [P-06](../evidence/03-claim-index.md#p-06) |
-| 37 | This portfolio: claims, metrics, discrepancies | [evidence/](../evidence/00-README.md) |
+| 35 | Privacy in the design; a ChatGPT connector that can only queue evidence for approval | [P-14](../evidence/03-claim-index.md#p-14), [A-38](../evidence/03-claim-index.md#a-38), [A-55](../evidence/03-claim-index.md#a-55), [A-56](../evidence/03-claim-index.md#a-56), [K-36](../evidence/03-claim-index.md#k-36) |
+| 36 | Capability registry: 72 capabilities, 10 flows; two owner-chosen model steps in job assessment | [P-06](../evidence/03-claim-index.md#p-06) |
+| 37 | This portfolio: 247 claims, 144 metrics, 78 discrepancies (release 2026.12.0) | [evidence/](../evidence/00-README.md) |
 | 38 | Rules in prose get undone; moved into enforcement | [H-12](../evidence/03-claim-index.md#h-12), [Case study 06](../case-studies/06-operating-the-human-agent-loop.md) |
 | 39 | From design documents to the current application | [H-01](../evidence/03-claim-index.md#h-01), [EVOLUTION](../EVOLUTION.md) |

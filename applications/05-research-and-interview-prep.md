@@ -1,6 +1,6 @@
 # Applications 05 — Company research and interview preparation
 
-*Applications 5.0 · describes Live `00eac95` (2026-10-31) · diagram: [Architecture 08](../architecture/08-interview-coach.md)*
+*Applications 6.0 · describes Live `e900315` (2026-12-21) · diagram: [Architecture 08](../architecture/08-interview-coach.md)*
 
 **The question this answers:** once an application is in motion, how does the system help the
 person prepare, using what they have actually done and what is publicly known about the company?
@@ -9,7 +9,9 @@ Since 2026-10-25 the answer is the **interview coach**: a conversation that lead
 through one interview's preparation and fills in the Interview Prep page as it goes
 ([A-71](../evidence/03-claim-index.md#a-71)). The round preparation it replaced still shows what
 it produced before, but no page starts a new one
-([A-52](../evidence/03-claim-index.md#a-52), [D-39](../evidence/05-discrepancies.md#d-39)).
+([A-52](../evidence/03-claim-index.md#a-52), [D-39](../evidence/05-discrepancies.md#d-39)). Since
+2026-11-13 an interview with a time is also reminded by email, with what to prepare
+([A-151](../evidence/03-claim-index.md#a-151); [below](#interview-reminders-with-what-to-prepare)).
 
 ## Company research
 
@@ -25,7 +27,8 @@ A research run happens only when the person presses for it; opening a page never
 4. **Admit (code).** Citations to sources the writer wasn't shown are dropped. A brief needs the
    company's identity confirmed and at least one web-sourced fact.
 
-The brief appears on *Prepare my application* and on the interview pages.
+The brief appears on the opportunity's Apply tab and on Interview Prep. Until 2026-12-08 it was on
+*Prepare my application*, a stage the Apply tab replaced.
 
 **Where the brief goes next.** The interview coach is given it beside the posting, to say as the
 research's, never instead of the posting. The application chat gets its facts as numbered employer
@@ -43,8 +46,10 @@ Tavily stayed. Claude search remains Beta-only behind a guard that refuses Live.
 
 The coach is the evidence chat focused on one interview, in its own thread, so nothing from another
 opportunity's coaching shows ([A-61](../evidence/03-claim-index.md#a-61)). The person opens it from
-Interview Prep, or from the chat tab while on that stage. One governed model call writes each turn,
-in an output shape the API holds.
+Interview Prep, or in the chat rail while on that page. Since the stage tracker left the opportunity
+page (2026-12-08), Interview Prep is reached from the Apply tab's *After you apply*, and its old
+address still opens ([A-71](../evidence/03-claim-index.md#a-71)). One governed model call writes
+each turn, in an output shape the API holds.
 
 **Owner:** "a guided coaching conversation" (`bec595c`, 2026-10-25;
 [DEC-37](../product/07-decision-log.md#dec-37)). The first coach, earlier that day, was a menu of
@@ -70,7 +75,13 @@ and the links to Quick answers and the walkthrough (see
    role is for, each item's standing, the verified drafts with their footnotes, what is still
    missing, and work waiting for the person's Save.
 5. **Nothing becomes evidence by itself.** Teaching, drafts and practice never become career
-   evidence. Anything that would change the record waits for the person's Save.
+   evidence. Only statements of the person's career work can, and anything that would change the
+   record waits for the person's Save ([K-41](../evidence/03-claim-index.md#k-41)).
+6. **A finished item pauses; "Next" moves on.** When an item is ready, the coach waits for the
+   person's choice. Saying "next", "looks good" or the like moves to the next item; one that isn't
+   finished is set aside, to come back to once the rest is ready
+   ([A-61](../evidence/03-claim-index.md#a-61)). A draft waiting for their Save stays waiting and
+   never holds the preparation.
 
 ### Who decides what
 
@@ -79,15 +90,22 @@ and the links to Quick answers and the walkthrough (see
 | Read the role from the posting | Model (`role_understanding`) | Purpose, problems, outcomes, hiring signals, unknowns, what this interview listens for |
 | Order the signals for this stage | Jev | A probability, used for order only |
 | What each answer must establish | Code | The answer contract, from the role reading |
-| Which sentences of the record show it | Embeddings, then Jev | Pieces near each need, then each sentence: direct? owned? |
+| Which sentences of the record show it | Embeddings, then Jev | Pieces near each need, then each sentence: direct? owned? concrete? the scale they owned? |
+| Which work on the record the person names | Embeddings, then Jev | The 10 nearest pieces: does the message name the product, project or system each describes? |
 | Write the turn | Model (`evidence_chat`) | The reply, the plan (once) and the draft, citing claims |
 | Does each draft line hold | Jev | Its cited words against the line |
 | What the person's message means | Jev | Fixed yes/no questions |
-| Keep the plan; count progress; write coverage; offer told work; resolve disputes; read dates | Code | From kept state and Jev's readings |
+| Split told work into pieces of work | Model (`coach_work_parse`) | Each fact copied from the person's own words |
+| Find each piece on the record | Jev | Same work, in that job |
+| Reuse, amend or add; ask which; show a differing figure | Code | From Jev's reading |
+| Keep the plan; count progress; write coverage; resolve disputes; read dates | Code | From kept state and Jev's readings |
 | Anything that touches the record | The person | Save |
 
-Both model stages are assigned Claude Haiku. On Live, every role reading and coaching turn since
-2026-10-25 ran on it ([M-68](../evidence/04-metric-ledger.md#m-68)).
+The role reading and the coaching turn are assigned Claude Haiku. On Live, every role reading and
+coaching turn in the period measured ran on it ([M-68](../evidence/04-metric-ledger.md#m-68)). The
+work parse, added on 2026-11-13, has no model assignment, so it runs on the host's default: Claude
+Sonnet 5.5 since 2026-12-11 ([P-40](../evidence/03-claim-index.md#p-40),
+[D-27](../evidence/05-discrepancies.md#d-27)).
 
 ### 1. The role first, from the posting alone
 
@@ -103,7 +121,7 @@ It returns:
 - four to seven hiring signals, each with what it means and the lines it draws on;
 - what the posting leaves unknown;
 - what this interview is likely to listen for, including what the person's opening should
-  establish.
+  establish, said as the work that would show it (since 2026-11-02), not as categories.
 
 **Code admits the reading.** A part is "stated" only when its basis is explicit **and** its quote
 is found in the posting. Quotes not found in the posting are not kept, and a part called explicit
@@ -133,11 +151,11 @@ How an answer is built ([A-63](../evidence/03-claim-index.md#a-63)):
    what this interview's opening should establish, plus the person's reason for the role. For
    other items: up to three hiring signals they draw on. Also a length per kind of answer, at most
    four needs, and what would distract.
-2. **Embeddings, then Jev**, choose claims. Per need, cosine reads the top 8 pieces and Jev keeps
-   those at p ≥ 0.15, at most 4. Jev then reads each sentence of those pieces: does it show the
-   need directly, and was the work theirs? Direct and owned both need p ≥ 0.5. A sentence stands for
-   one need only. A related sentence (p ≥ 0.25) is used only after the person says they have
-   nothing more direct.
+2. **Embeddings, then Jev**, choose claims. Per need, cosine reads the top 8 pieces (24 for an
+   introduction's lead) and Jev keeps those at p ≥ 0.15, at most 4. Jev then reads each sentence
+   of those pieces: does it show the need directly, and was the work theirs? Direct and owned both
+   need p ≥ 0.5. A sentence stands for one need only. A related sentence (p ≥ 0.25) is used only
+   after the person says they have nothing more direct.
 3. **Code** gives the writer the fewest claims that answer: the record first, the person's told
    words only where no direct claim exists. A sentence they disputed is excluded.
 4. **The model** writes the draft, each line citing claim keys. It is shown only those claims and
@@ -153,13 +171,46 @@ material. **Owner:** "The intro has to satisfy the job requirements or the coach
 evidence is missing" (`56e932b`), and "The question needs to be at the end of the message instead
 of the beginning" (`345d02a`).
 
+**The work they name is their example** ([A-152](../evidence/03-claim-index.md#a-152)). When a
+message names a piece of work on the person's record, Jev finds it among the 10 nearest pieces: does
+the message name the product, project or system the piece describes (p ≥ 0.7)? Those pieces become
+their example. Every need is read in them only, and they reach the chat whole, shown as their
+example, not as claims, so the coach can say what the record holds and what it doesn't show yet. A
+name not on the record is still their example to tell; a message naming no work never is. Before,
+any short reply without a question mark was taken as their example. The trigger was a failing
+session on Live. **Owner:** "look at my interview coach session in live that is failing"
+([DEC-80](../product/07-decision-log.md#dec-80)). On 14 messages, the pieces holding the named work
+read 0.74–0.99, other pieces near them 0.65 at most, and messages naming no work 0.20 at most
+([M-131](../evidence/04-metric-ledger.md#m-131)).
+
+**Introductions a listener follows** ([A-63](../evidence/03-claim-index.md#a-63)). An
+introduction's lead is read from the 24 pieces nearest its first need, because in one case its best
+piece ranked 19th of 60, beyond the 8 read ([M-131](../evidence/04-metric-ledger.md#m-131)). The
+lead says the scale of what the person owned first, where a sentence says it (Jev, p ≥ 0.5). Then
+it prefers a sentence Jev reads as concrete (p ≥ 0.5) over one that restates the need's own words.
+Claims carry their role's dates, so the current role is said as current. The introduction is
+written to be said aloud in 45 to 75 seconds. **Owner:** "Use only confirmed motivations, or phrase
+interest as an opportunity to explore." ([DEC-81](../product/07-decision-log.md#dec-81)). The same
+inputs were run twice before and after the change, on Beta: unsupported lines went from 16 to 3,
+ready introductions from 8 to 17 of 24, untold reasons said as a feeling or a mission from 11 of 12
+to 0 of 17, and the current role said from 0 to 22 of 22. Lines listing four or more items barely
+moved, 17 to 15 ([M-130](../evidence/04-metric-ledger.md#m-130)). Three of the twelve cases were
+real; the rest were synthetic.
+
+The application chat uses the same claim reading. It chooses one example by how many of the
+answer's needs its sentences show, one need to a sentence
+([A-141](../evidence/03-claim-index.md#a-141);
+[Applications 04](04-discovery-to-application.md#3-apply-kit-and-browser-extension)).
+
 ### 3. Footnotes, nothing to press
 
 Every line of a draft has a footnote ([A-64](../evidence/03-claim-index.md#a-64)). Hover or tap
 shows the exact words it rests on, from which role, why that evidence, and Jev's reading of
 whether those words establish the whole line (p ≥ 0.5). A line its words don't establish is
 marked, and the answer is not ready while it stands. A line that cites a key it wasn't given is
-marked too.
+marked too. In an introduction, a figure no cited claim holds makes the line unsupported, and
+counted defects (lists of four or more items, the app's own words, over 75 seconds aloud) are said,
+never rewritten.
 
 **Owner:** "Not a button a user presses" (`1e85a1a`) and "I dont want any boxes at all. I just
 want foot notes." (`7e02ed2`) ([DEC-40](../product/07-decision-log.md#dec-40)). These removed the
@@ -167,29 +218,57 @@ want foot notes." (`7e02ed2`) ([DEC-40](../product/07-decision-log.md#dec-40)). 
 
 **Known gap: approving triggers a redraft.** When the person approves a draft ("Sounds great")
 that has a line Jev reads as unsupported, code marks the draft stale and the coach writes it again
-before it can stand. A check is starting a rewrite there, which conflicts with the project rule
-that checks only detect and report ([D-31](../evidence/05-discrepancies.md#d-31)). The application
-chat, by contrast, only marks such a line.
+before it can stand. Since 2026-11-15 there is a second route: when an answer's claims gain
+something after its draft was written, the coach is told the draft is out of date, with what it now
+has, for the whole draft to be written again. A check is starting a rewrite in both places, which
+conflicts with the project rule that checks only detect and report
+([D-31](../evidence/05-discrepancies.md#d-31)). The application chat, by contrast, only marks such a
+line.
 
-### 4. Work the person tells: validated by asking, offered by code
+<a id="4-work-the-person-tells-validated-by-asking-offered-by-code"></a>
+### 4. Work the person tells: parsed, found on the record, then reuse, amend or add
 
-When the person tells the coach about their own work ([A-65](../evidence/03-claim-index.md#a-65)):
-1. **Jev** reads whether the message tells work, and which need it speaks to. It is used as
-   theirs for that need: said as theirs, not saved.
-2. **The model** asks for what makes it usable: what system, their personal part, the outcome.
-3. **Code** offers their own words, verbatim, as an addition to their record whenever the turn's
-   call offered nothing. Never their reason for the role. More told about the same work replaces
-   the waiting offer. The role is preselected when the answer's record claims all come from one
-   role; otherwise it is chosen beside Save.
-4. **Jev** reads whether a piece of that role already says it all (`chat.matched`); if so it is
-   shown, not offered.
-5. **The person** presses Save. It goes through the evidence chat's Save and a Change Document
-   ([K-13](../evidence/03-claim-index.md#k-13)).
+**Only their career work counts** ([K-41](../evidence/03-claim-index.md#k-41)). Jev reads whether a
+message describes the person's own work (p ≥ 0.5) and drops its sentences about the coaching
+(p ≥ 0.4). Feedback, instructions, approval and "next" never become evidence. The trigger: the coach
+had offered lines of the person's feedback on its drafts as career evidence
+([DEC-83](../product/07-decision-log.md#dec-83)). On 52 messages, work told read 0.59 or more and
+feedback, approval or moving on 0.42 or less ([M-131](../evidence/04-metric-ledger.md#m-131)).
 
-"Validated" is conversational, not a gate. Code offers on any turn where the call offered nothing,
-so an offer can come before the coach's follow-up questions. The person decides at Save. An item
-is not finished while told work is still being explored or waiting to be saved. What the app sends
-for the person ("I saved it to my record. Go on.") is never shown as their message.
+**The coach's evidence tools** ([A-65](../evidence/03-claim-index.md#a-65)), on every coaching turn
+since 2026-11-13. **Owner** story: "Give the Interview Coach tools to find and enrich evidence, then
+finish each prep topic" ([DEC-97](../product/07-decision-log.md#dec-97)).
+1. **Parse (model, `coach_work_parse`).** One call splits what they told into pieces of work: the
+   job and initiative each belongs to, what they owned, the decision they made and any result.
+   **Code** keeps each fact only where its words are in their reply, and adds no figure. A piece
+   told about in an earlier turn keeps its name, so a result told later lands with it and its card
+   isn't offered twice.
+2. **Find (Jev).** Their record is searched for each piece separately, in that job, by Jev's
+   same-work reading, whatever the wording.
+3. **Decide (code).** Reuse an entry that already says it all. Amend a matching entry that says
+   less. Add distinct work. Ask "which one?" when two entries match as well. Show a figure that
+   differs from the saved one and ask about it once. Leave the proposal waiting when the search
+   couldn't run.
+4. **Use (code and Jev).** Told work reaches each need Jev reads it as showing, whatever was asked:
+   one piece per need, a decision with a measured result first. It is said as theirs, not saved.
+   The model asks only for what is still missing.
+5. **Save (the person).** Each proposal is its own card, saved or dismissed on its own through the
+   evidence chat's Save and a Change Document ([K-13](../evidence/03-claim-index.md#k-13)). Told
+   more about the same work, its waiting card is replaced by one carrying it all. Never their reason
+   for the role.
+
+**An example is drafted once it says enough.** Jev reads an example across its turns for what they
+decided, what they weighed and how it turned out (p ≥ 0.6, 0.6 and 0.7). Once nothing is missing,
+it is drafted before practice, and the coach asks only for what is missing.
+
+"Validated" is conversational, not a gate. The person decides at Save. What the app sends for the
+person ("I saved it to my record. Go on.") is never shown as their message. Replays of a real
+coaching session on a copy of Live cost about $0.045–$0.054 each, and one replayed turn took 86 s,
+over the coach's own 75-second mark ([M-132](../evidence/04-metric-ledger.md#m-132)).
+
+**Superseded:** until 2026-11-13 code offered the person's words verbatim whenever the turn's call
+offered nothing, and told work reached the writer as raw messages, two at most (`2d78c0d`,
+`9e136fa`).
 
 ### 5. What a message means is Jev's reading
 
@@ -202,16 +281,23 @@ coach's phrase patterns and word lists were removed. This applies the rule that 
 Each meaning a rule acts on is a fixed yes/no question Jev reads about the person's reply beside
 the coach's last message ([A-66](../evidence/03-claim-index.md#a-66)): leave this part for now,
 accept the draft, yes, none, not sure, lead, draft it, a question about the role, tells their work,
-gives their reason, another part, a dispute, how an interview went, a new application question.
+describes their own work, is about the coaching, names work on their record, says work was missed,
+gives their reason, another part, a dispute, how an interview went, a new application question, and
+(in the application chat) asks for a different example.
 - Code acts on a threshold per question.
 - A question is read only when a rule asks, once per message, and the reading is cached.
-- Leaving an unfinished part is confirmed by code, and only their yes sets it aside.
+- "Next" and similar replies move on: an unfinished part is set aside without asking. **Owner:**
+  "Respect 'looks good,' 'next,' and equivalent instructions by advancing to the next topic."
+  (2026-11-05, [DEC-83](../product/07-decision-log.md#dec-83)). This replaced the 2026-10-26 rule
+  that asked first.
 - Code still reads what isn't meaning: the app's own messages, dates, footnote numbers and the
   question mark.
 
 **Why it is Limited.** The thresholds were set against 106 messages from one account, on Beta
-([M-73](../evidence/04-metric-ledger.md#m-73)). Tests read through a stand-in for Jev with fixed
-Beta readings. A few word lists still read the person's words when a dispute is ambiguous
+([M-73](../evidence/04-metric-ledger.md#m-73)), then against further small sets of 14, 24, 52 and 34
+messages on Beta or a copy of Live ([M-131](../evidence/04-metric-ledger.md#m-131)). Tests read
+through a stand-in for Jev with fixed Beta readings. A few word lists still read the person's words
+when a dispute is ambiguous
 ([D-33](../evidence/05-discrepancies.md#d-33)).
 
 ### 6. One contract, many interviews
@@ -250,10 +336,13 @@ When the person hasn't said why they want the role, the coach drafts a reason fr
 1. **Code** gives the reason need the employer's problem, from the role reading.
 2. **Embeddings and Jev** read the record against that problem in the same search. The strongest
    sentence of the person's own work, at the related level or above, is what the reason draws on.
-3. **The model** writes the reason line, citing that work. An introduction is one connected story
-   with the reason as its thread, not a list followed by a reason.
-4. **Jev** checks the line as an inference: a fair inference from all the work it cites beside the
-   employer's problem, adding no work, scope, result, title or number (p ≥ 0.5).
+3. **The model** writes the reason line, citing that work, as the person would say it aloud. An
+   introduction is one connected story with the reason as its thread, not a list followed by a
+   reason.
+4. **Jev** checks the line as an inference: interest in exploring how the work it cites applies to
+   the employer's problem, adding no work, scope, result, title or number, and stating no feeling,
+   passion or commitment to the employer's mission that the record doesn't state (p ≥ 0.6; it was
+   0.5 with a looser question until 2026-11-02).
 5. **Code** labels it: "inferred from your record — keep it if it's true for you, or tell me your
    own reason". Kept as it is, it becomes theirs.
 
@@ -269,11 +358,18 @@ reason was theirs alone to say and was left out of every draft; then a drafted r
 as if it were a direct fact, against one sentence, and was marked unsupported. This behavior is
 new and rests on one Live session.
 
+On 2026-11-02 the question changed: untold interest is said only as interest to explore. **Owner:**
+"Use only confirmed motivations, or phrase interest as an opportunity to explore."
+([DEC-81](../product/07-decision-log.md#dec-81)). Reasons worded as interest to explore read
+0.83–0.85; lines stating a feeling or a mission read 0.11–0.50. The old question had passed them at
+0.55–0.88 ([M-131](../evidence/04-metric-ledger.md#m-131)).
+
 ### 8. Disputes resolved by code, corrected to the exact text
 
 The person says a footnote, a sentence, or a phrase in a line is wrong
 ([A-69](../evidence/03-claim-index.md#a-69)):
-1. **Jev** reads the message as a dispute.
+1. **Jev** first reads whether they are saying the coach missed work that is on their record
+   (p ≥ 0.5). That is never taken as a dispute. Otherwise Jev reads the message as a dispute.
 2. **Code** finds what it points at. "Footnote 3" is line 3 of the draft they are looking at, or of
    the draft they name. A quote matches by most of its words. Otherwise a unique run of four or
    more of their words. If two sources could be meant, code asks which first, and their answer is
@@ -287,7 +383,8 @@ The person says a footnote, a sentence, or a phrase in a line is wrong
    replacement named ([K-15](../evidence/03-claim-index.md#k-15)).
 
 No model call decides any of it, and the coaching model cannot offer a removal. Saying something is
-wrong is never taken as work told. **Owner:** "I found that there is an error in one and tried to
+wrong is never taken as work told. "The whole of it", said right after a change was offered, means
+that piece. **Owner:** "I found that there is an error in one and tried to
 fix it and it falls apart at that point. Need this fixed so it actually follows what I am doing"
 (`aa49142`, 2026-10-30). Before, a dispute resolved only by a footnote number or a near-whole quote.
 
@@ -306,11 +403,15 @@ statements kept per opportunity, never as career evidence.
 
 ### Known gaps in the coach
 
-- Approving a draft with an unsupported line triggers a redraft
+- Approving a draft with an unsupported line triggers a redraft, and so does an out-of-date draft
   ([D-31](../evidence/05-discrepancies.md#d-31)).
 - The coach's own descriptions lag the code: the capability registry still labels its routing
-  "by the words of the message", a Jev stage description still names posting lines, and two
-  docstrings are out of date ([D-32](../evidence/05-discrepancies.md#d-32)).
+  "by the words of the message", a Jev stage description still names posting lines, and the
+  docstring of the module that reads a message's meaning lists only the readings of 2026-10-27,
+  not the six added since ([D-32](../evidence/05-discrepancies.md#d-32)).
+- The work parse silently drops a fact whose words aren't in the reply, and replaces a restatement
+  that adds a figure with the person's words. Neither is counted or recorded, so how often the parse
+  invents facts can't be measured ([D-46](../evidence/05-discrepancies.md#d-46)).
 - Word lists still read the person's words in dispute disambiguation
   ([D-33](../evidence/05-discrepancies.md#d-33)).
 - A kept statement records no link to the turn it came from, and the application chat's reading
@@ -320,6 +421,43 @@ statements kept per opportunity, never as career evidence.
 - The claim thresholds (0.5, 0.25) are not recorded as calibrated against a labeled set. The
   model check for the role reading has not been run. The quality of drafted answers is unmeasured
   on Live.
+
+## Interview reminders, with what to prepare
+
+**Owner:** "I want the ability to add interview times … and I want the email service to send an
+email reminding the user 24 hours out and 1 hour before the interview"
+([DEC-96](../product/07-decision-log.md#dec-96)). The owner's next story asked for the emails to say
+what to prepare, from the interview and the saved career evidence.
+
+An interview with a time is reminded by email 24 hours and 1 hour before
+([A-151](../evidence/03-claim-index.md#a-151)). The time is given beside the interview's date
+([Applications 04](04-discovery-to-application.md#4-tracking)). The host switches reminders on, and
+only Live has them on. Each reminder is claimed before it is sent, so it never goes twice; a failed
+send is tried again; a moment already past when the time was given is never sent; a closed
+opportunity is never reminded.
+
+**What to prepare.** Each reminder is its own background operation, so the runner never waits on a
+model.
+1. **Jev and code choose** what matters most for this round, most first: what the recruiter said,
+   then what was read between the lines, then the posting's requirements by how core each is. For
+   each, the kind of task: **practice** (the record shows it with an example that says what they
+   decided, weighed and achieved), **detail** (the example is missing one of those parts, named as
+   missing, never filled in) or **gap** (the record doesn't show it: the closest example and a
+   scenario to practice from).
+2. **One model call (`reminder_prep`)** writes only the words: a likely question and what to say
+   out loud, the one question that would add the missing part, a scenario. It is shown the chosen
+   material alone, never an identifier.
+3. **The 24-hour email** carries up to three tasks. **The 1-hour email** carries a quick review: the
+   round and who they're meeting when known, up to two examples to keep handy as they read now (with
+   anything added since the first email), and one likely follow-up.
+4. **On time, with or without it.** Sparse context gives a shorter section, none gives none. If the
+   prep fails or runs past 45 seconds, the reminder goes without it, on time. One rolled-back check
+   on Live wrote a 24-hour prep in 12–14 s ([M-129](../evidence/04-metric-ledger.md#m-129)).
+
+Nothing here writes to the record or changes a page. The stage has no model assignment, so it runs
+on the host's default ([P-40](../evidence/03-claim-index.md#p-40)). It labels earlier material its
+own way and is outside the shared "Earlier conclusions" rule
+([K-20](../evidence/03-claim-index.md#k-20)).
 
 ## Round preparation, Quick answers and the walkthrough
 
@@ -348,7 +486,9 @@ leads the page. The routes still answer at their addresses
 expectation or possible. Something the interviewer said is labeled differently from an inference
 nobody said ([K-20](../evidence/03-claim-index.md#k-20)). The coach's role reading keeps the same
 line: stated only with a quote found in the posting, otherwise inferred
-([A-62](../evidence/03-claim-index.md#a-62)).
+([A-62](../evidence/03-claim-index.md#a-62)). Policies added since 2026-10-25 (the application chat,
+role understanding, the coach's work parse, the reminders' preparation and others) do not carry the
+shared rule ([D-20](../evidence/05-discrepancies.md#d-20)).
 
 ## Output shapes held by the API
 
@@ -378,15 +518,18 @@ to it ([A-53](../evidence/03-claim-index.md#a-53)).
 | Claude web search for research | Experimental (Beta-only, not adopted) | [A-51](../evidence/03-claim-index.md#a-51) |
 | Interview coach: a guided conversation, plan kept by code, progress only from what happened | Verified | [A-61](../evidence/03-claim-index.md#a-61) |
 | Role read from the posting alone, first | Verified | [A-62](../evidence/03-claim-index.md#a-62) |
-| Answers only from verified, requirement-relevant claims | Verified | [A-63](../evidence/03-claim-index.md#a-63) |
-| Draft-line footnotes | Limited (approval triggers a redraft, [D-31](../evidence/05-discrepancies.md#d-31)) | [A-64](../evidence/03-claim-index.md#a-64) |
-| Told work validated by asking, offered by code | Verified | [A-65](../evidence/03-claim-index.md#a-65) |
+| Answers only from verified, requirement-relevant claims; introductions led by scale and concrete work | Verified | [A-63](../evidence/03-claim-index.md#a-63) |
+| The work the person names is their example | Verified | [A-152](../evidence/03-claim-index.md#a-152) |
+| Draft-line footnotes; figure check in introductions | Limited (approval and an out-of-date draft trigger a redraft, [D-31](../evidence/05-discrepancies.md#d-31)) | [A-64](../evidence/03-claim-index.md#a-64) |
+| Only statements of career work become evidence; "Next" moves on | Verified | [K-41](../evidence/03-claim-index.md#k-41) |
+| Coach's evidence tools: parse, find, then reuse, amend or add | Verified | [A-65](../evidence/03-claim-index.md#a-65) |
 | Jev reads what a message means | Limited (one account's calibration; Jev stood in by tests) | [A-66](../evidence/03-claim-index.md#a-66) |
 | One contract for every stage; debrief; interview history | Verified | [A-67](../evidence/03-claim-index.md#a-67) |
-| Reason drafted from the record, checked as an inference | Verified | [A-68](../evidence/03-claim-index.md#a-68) |
-| Disputes resolved by code; exact-text corrections | Verified | [A-69](../evidence/03-claim-index.md#a-69) |
+| Reason drafted from the record as interest to explore, checked as an inference | Verified | [A-68](../evidence/03-claim-index.md#a-68) |
+| Disputes resolved by code; exact-text corrections; missed work never a dispute | Verified | [A-69](../evidence/03-claim-index.md#a-69) |
 | Their words kept for the opportunity, never evidence | Verified | [A-70](../evidence/03-claim-index.md#a-70) |
-| Interview Prep led by the coach; old entry points removed | Verified | [A-71](../evidence/03-claim-index.md#a-71) |
+| Interview Prep led by the coach, reached from the Apply tab; old entry points removed | Verified | [A-71](../evidence/03-claim-index.md#a-71) |
+| Interview reminders by email, with what to prepare | Verified (switched on for Live only) | [A-151](../evidence/03-claim-index.md#a-151) |
 | Round preparation: starting one | Superseded by the coach (`2c05495`); an earlier preparation, own questions, suggestions and evidence answers still work | [A-52](../evidence/03-claim-index.md#a-52) |
 | Quick answers with bridge | Limited (works at its address; no page links to it) | [A-53](../evidence/03-claim-index.md#a-53) |
 | Guided walkthrough | Limited (evidence-source defect; no page links to it) | [A-54](../evidence/03-claim-index.md#a-54) |

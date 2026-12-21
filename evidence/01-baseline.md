@@ -68,4 +68,10 @@ beta4 38f4bbf (2026-09-29, baseline) ─► 23 commits ─► beta4 6a9ab0c (202
               ─► 683 non-merge commits ─► Live 7322289 (2026-10-24)  ≡ Beta 2a5f749 (identical tree)
               ─► 2026-10-28: Live becomes its own line, rebuilt from Beta's commits by cherry-pick
               ─► Live 00eac95 (2026-10-31), described by release 2026.10.1
+              ─► 2026-12-14: Beta is put on Live's code; one line again
+              ─► 205 non-merge commits ─► Live 3bb67d8 (2026-12-18)
+              ─► 3 commits ─► Live e900315 (2026-12-21), described by release 2026.12.0
 ```
+
+`00eac95` is an ancestor of `e900315`: the 208 non-merge commits between them are all in Live's
+history ([verification log](06-verification-log.md#release-2026120-2026-12-21)).

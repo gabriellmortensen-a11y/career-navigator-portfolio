@@ -15,8 +15,9 @@ Numbers link to the [metric ledger](../evidence/04-metric-ledger.md), and capabi
 [claim index](../evidence/03-claim-index.md).
 
 *Written for release 2026.10.0 (Live `7322289`, 2026-10-24). The narratives are kept as written. A
-present-tense statement that had become false by release 2026.10.1 (Live `00eac95`, 2026-10-31)
-carries a short dated note pointing to the current description.*
+present-tense statement that had become false by release 2026.10.1 (Live `00eac95`, 2026-10-31) or
+by release 2026.12.0 (Live `e900315`, 2026-12-21) carries a short dated note pointing to the current
+description.*
 
 | # | Case study | Best for | Key evidence |
 |---|---|---|---|
